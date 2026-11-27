@@ -70,7 +70,6 @@ public class Turret {
     public void limelightTracking(double tx) {
         currentPositionTicks = turret.getCurrentPosition();
         currentPositionDegrees = normalize360(minDegrees + currentPositionTicks / ticksPerDegree);
-
         filteredTargetTicks = currentPositionTicks;
         filterInitialized = true;
 
@@ -78,7 +77,6 @@ public class Turret {
             turret.setPower(0);
             return;
         }
-
         double kP_limelight = 0.015; // Flip to -tx if it turns away from the tag
         double outputPower = tx * kP_limelight;
         outputPower = clamp(outputPower, -0.35, 0.35);
