@@ -48,7 +48,8 @@ public class Shooter{
             regression(distance);
         } else {
             flyPower += increment;
-            fly1.setVelocity(flyPower);
+            setPIDTarget(flyPower);
+            fly1.setPower(shooterPID(fly1.getVelocity()));
             // fly2.setVelocity(flyPower);
         }
     }

@@ -136,7 +136,7 @@ public class RedUp extends LinearOpMode {
         Actions.runBlocking(getReady);
 
         // starts fine adjusting the flywheel power
-        shooter.setPIDTarget(3000);
+        shooter.setPIDTarget(1500);
         shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
         // does not continue until the flywheel has reached in a certain threshold of power
         Actions.runBlocking(new SleepAction(2.0));
@@ -146,7 +146,7 @@ public class RedUp extends LinearOpMode {
 
         // shoots
         Actions.runBlocking(new RaceAction(
-                ba.combinedActions(1600),
+                ba.combinedActions(1500),
                 ba.stopperAction(0.1),
                 new SleepAction(shootTime)
         ));
@@ -181,7 +181,7 @@ public class RedUp extends LinearOpMode {
             Actions.runBlocking(refresh);
 
             // waits until flywheel power is good enough
-            shooter.setPIDTarget(3000);
+            shooter.setPIDTarget(1500);
             shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
 
             Actions.runBlocking(new SleepAction(2.0));
@@ -191,7 +191,7 @@ public class RedUp extends LinearOpMode {
             // shoots
             stopper.setStopper(0.1);
             Actions.runBlocking(new RaceAction(
-                    ba.combinedActions(1650),
+                    ba.combinedActions(1500),
                     ba.stopperAction(0.1),
                     new SleepAction(shootTime)
             ));
@@ -218,7 +218,7 @@ public class RedUp extends LinearOpMode {
                 Actions.runBlocking(refresh);
 
                 // waits until flywheel power is good enough
-                shooter.setPIDTarget(1900);
+                shooter.setPIDTarget(1575);
                 shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
                 Actions.runBlocking(new SleepAction(2.0));
 
@@ -226,7 +226,7 @@ public class RedUp extends LinearOpMode {
 
                 // shoots
                 Actions.runBlocking(new RaceAction(
-                        ba.combinedActions(1900),
+                        ba.combinedActions(1575),
                         ba.stopperAction(0.1),
                         new SleepAction(shootTime)
                 ));
@@ -246,7 +246,7 @@ public class RedUp extends LinearOpMode {
                 Actions.runBlocking(refresh);
 
                 // waits until flywheel power is good enough
-                shooter.setPIDTarget(3000);
+                shooter.setPIDTarget(1500);
                 shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
                 Actions.runBlocking(new SleepAction(2.0));
 
@@ -254,7 +254,7 @@ public class RedUp extends LinearOpMode {
 
                 // shoots
                 Actions.runBlocking(new RaceAction(
-                        ba.combinedActions(3375),
+                        ba.combinedActions(1500),
                         ba.stopperAction(0.1),
                         new SleepAction(shootTime)
                 ));
