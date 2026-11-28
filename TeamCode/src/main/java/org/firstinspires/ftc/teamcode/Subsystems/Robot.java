@@ -74,7 +74,7 @@ public class Robot {
 
             if (usingLimelight) {
                 double tx = limelight.getTx();
-                turret.limelightTracking(tx);
+                turret.limelightTracking();
                 telemetry.addData("Turret locked", "Limelight Active");
             } else if (currentBotPose != null) {
                 turret.update(localizer.angleToGoal());
