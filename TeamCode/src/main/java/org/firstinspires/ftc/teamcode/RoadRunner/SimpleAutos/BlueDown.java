@@ -22,7 +22,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 @Autonomous (name = "BlueDown")
 public class BlueDown extends LinearOpMode {
 
-    double shootTime = 6, tipTime = 5, lenience = 50, targetVelocity;
+    double shootTime = 3, tipTime = 3.5, lenience = 50, targetVelocity;
     Shooter shooter;
 
     Limelight limelight;
@@ -46,7 +46,7 @@ public class BlueDown extends LinearOpMode {
         localizer = new RobotLocalizer(hardwareMap ,initialPose, RobotLocalizer.allianceColor.RED);
         ba = new BackgroundActions(turret, localizer, limelight, shooter, stopper);
 
-        limelight.switchPipeline(0);
+        limelight.switchPipeline(1);
 
         Action startToPark = drivetrain.actionBuilder(initialPose)
                 .strafeToLinearHeading(new Vector2d(50,10), Math.toRadians(270))
@@ -62,7 +62,7 @@ public class BlueDown extends LinearOpMode {
         Action shootToStart = drivetrain.actionBuilder(shoot)
                 .strafeToLinearHeading(new Vector2d(50,50), Math.toRadians(270))
                 .strafeToLinearHeading(new Vector2d(50,10), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(-50,50), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(62,10), Math.toRadians(270))
                 .build();
 
         Action shootToPark = drivetrain.actionBuilder(shoot)
@@ -111,6 +111,7 @@ public class BlueDown extends LinearOpMode {
 
         // starts intaking and starts up the stopper
         stopper.setStopper(0.8);
+
         intake.intakePower(0.9);
 
         // has 3 seconds of setting up, by running the motor and aiming the turret
@@ -119,8 +120,14 @@ public class BlueDown extends LinearOpMode {
         // waits until either a certain amount of time passes or the robot spots the april tags
         Actions.runBlocking(waitForTip);
 
+        telemetry.addData("ethans goober value", "9999");
+        telemetry.update();
+
         // refreshes the limelight
-        Actions.runBlocking(ba.getClosest());
+        limelight.getClosest();
+
+        telemetry.addData("currentagsisee", limelight.getTag());
+        telemetry.update();
 
         // checks if the hive is tipped or not
         if (limelight.getTag() != null) {
@@ -143,20 +150,27 @@ public class BlueDown extends LinearOpMode {
                     ba.stopperAction(0.1),
                     new SleepAction(shootTime)
             ));
-
             stopper.setStopper(0.8);
-
             intake.intakePower(0.0);
 
             // parks
             Actions.runBlocking(startToPark);
         }
         else {
+
+            telemetry.addData("dfghjkdfghjk", "dfghjklsdfghjk");
+            telemetry.update();
+
             // goes to the shooting position
             Actions.runBlocking(starttoshoot);
 
+            telemetry.addData("skbidi skbidi", "WAAAAH");
+            telemetry.update();
+
+            Actions.runBlocking(new SleepAction(1.5));
+
             // refreshes the limelight
-            ba.getClosest();
+            limelight.getClosest();
 
             // checks if the hive is tipped or not
             if (limelight.getTag() != null) {
@@ -165,8 +179,6 @@ public class BlueDown extends LinearOpMode {
                 Actions.runBlocking(refresh);
 
                 // waits until flywheel power is good
-
-                // shoots
                 shooter.setPIDTarget(1900);
                 shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
                 Actions.runBlocking(new SleepAction(2.0));
@@ -184,7 +196,7 @@ public class BlueDown extends LinearOpMode {
                 intake.intakePower(0.0);
 
                 // parks
-                Actions.runBlocking(shoottostart);
+                Actions.runBlocking(shootToPark);
             }
             else {
                 // goes back to start to shoot
@@ -194,11 +206,9 @@ public class BlueDown extends LinearOpMode {
                 Actions.runBlocking(refresh);
 
                 // waits until flywheel power is good
-
-                // shoots
                 shooter.setPIDTarget(1900);
                 shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
-                Actions.runBlocking(new SleepAction(2.0));
+                Actions.runBlocking(new SleepAction(1.0));
 
                 intake.intakePower(0.9);
 
