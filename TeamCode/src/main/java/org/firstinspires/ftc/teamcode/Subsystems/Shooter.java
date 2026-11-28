@@ -16,9 +16,9 @@ public class Shooter{
 
     private double kV = 0.0; // main feedforward for velocity
     private double kS = 0.0; //feedforward just for static friction
-    private double kP = 0.008; //proportional
-    private final double kI = 0.002; //integral
-    private double kD = 0; //derivative
+    private double kP = 0.005; //proportional
+    private final double kI = 0.0004; //integral
+    private double kD = 0.000012; //derivative
 
 
     public Shooter(HardwareMap hardwareMap){
