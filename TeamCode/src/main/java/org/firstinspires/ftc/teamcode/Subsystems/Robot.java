@@ -74,7 +74,7 @@ public class Robot {
 
             if (usingLimelight) {
                 double tx = limelight.getTx();
-                turret.limelightTracking(tx);
+                turret.limelightTracking();
                 telemetry.addData("Turret locked", "Limelight Active");
             } else if (currentBotPose != null) {
                 turret.update(localizer.angleToGoal());
@@ -149,7 +149,7 @@ public class Robot {
         packet.put("Turret Desired Power", 3.36048 * distanceToGoal +1325.87065);
 
         telemetry.addData("distance from goal", distanceToGoal);
-//        telemetry.addData("Distance from April Tag", limelight.getDistance());
+        telemetry.addData("Distance from April Tag", limelight.getDistance());
         telemetry.addData("LIMELIGHT", limelight.getTag());
 //        telemetry.addData("Shooter Mode", turret.getShooterMode());
         dash.sendTelemetryPacket(packet);

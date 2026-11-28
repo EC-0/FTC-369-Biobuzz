@@ -10,6 +10,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class Turret {
     //DcMotorEx fly2;
     DcMotorEx turret;
+    Limelight limelight;
     PIDF_Controller turretPid;
 
     private final double totalTurnTicks = 1544;
@@ -41,9 +42,9 @@ public class Turret {
 
         //fly2 = hardwareMap.get(DcMotorEx.class, "fly2");
         //fly2.setDirection(DcMotorSimple.Direction.REVERSE);
-
         turret = hardwareMap.get(DcMotorEx.class, "turret");
         turret.setDirection(DcMotorSimple.Direction.REVERSE);
+        limelight = new Limelight(hardwareMap);
 
         turret.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         turret.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -67,6 +68,7 @@ public class Turret {
         filterInitialized = false;
         filteredTargetTicks = 0.0;
     }
+    /*
     public void limelightTracking(double tx) {
         currentPositionTicks = turret.getCurrentPosition();
         currentPositionDegrees = normalize360(minDegrees + currentPositionTicks / ticksPerDegree);
@@ -89,6 +91,33 @@ public class Turret {
         }
         turret.setPower(outputPower);
     }
+    */
+    public void limelightTracking(){
+        currentPositionTicks = turret.getCurrentPosition();
+        currentPositionDegrees = normalize360(minDegrees + currentPositionTicks/ticksPerDegree);
+        filteredTargetTicks = currentPositionTicks;
+        filterInitialized = true;
+        limelight.getClosest();
+        if(limelight.bestId == null){
+            turret.setPower(0);
+            return;
+        }
+        if(Math.abs(limelight.bestTx)<1.5){
+            turret.setPower(0);
+            return;
+        }
+        double kP_limelight = 0.015; //flip to -tx if turns away from tag
+        double outputPower = limelight.getTx() * kP_limelight;
+        outputPower = clamp(outputPower, -0.35, 0.35);
+        if(currentPositionTicks>=maxSafeTicks && outputPower>0){
+            outputPower = 0;
+        }
+        if(currentPositionTicks <= minSafeTicks && outputPower <0){
+            outputPower = 0;
+        }
+        turret.setPower(outputPower);
+    }
+
 
     public void update(double botErrorDeg) {
         currentPositionTicks = turret.getCurrentPosition();
