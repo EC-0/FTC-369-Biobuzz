@@ -16,9 +16,9 @@ public class Shooter{
 
     private double kV = 0.0; // main feedforward for velocity
     private double kS = 0.0; //feedforward just for static friction
-    private double kP = 0.008; //proportional
-    private final double kI = 0.002; //integral
-    private double kD = 0; //derivative
+    private double kP = 0.005; //proportional
+    private final double kI = 0.0004; //integral
+    private double kD = 0.000012; //derivative
 
 
     public Shooter(HardwareMap hardwareMap){
@@ -55,7 +55,7 @@ public class Shooter{
     }
     public void regression(double distanceToHive) {
         //double targetVelocity = 10.31616 * distanceToHive + 945.07026;
-        double targetVelocity = 3.36048 * distanceToHive +1325.87065;
+        double targetVelocity = 3.36048 * distanceToHive +1275.87065;
         setPIDTarget(targetVelocity);
         fly1.setPower(shooterPID(fly1.getVelocity()));
         // fly2.setVelocity(pid.calculate(fly2.getVelocity()));

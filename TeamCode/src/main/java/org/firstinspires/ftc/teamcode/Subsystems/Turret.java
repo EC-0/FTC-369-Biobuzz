@@ -50,7 +50,7 @@ public class Turret {
         turret.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        turretPid = new PIDF_Controller(0.005, 0, 0.0001, 0, 0);
+        turretPid = new PIDF_Controller(0.003, 0, 0.0002, 0, 0);
     }
 
     public void setPowerRaw(double power) {
@@ -106,7 +106,7 @@ public class Turret {
             turret.setPower(0);
             return;
         }
-        double kP_limelight = 0.015; //flip to -tx if turns away from tag
+        double kP_limelight = 0.0075; //flip to -tx if turns away from tag
         double outputPower = limelight.getTx() * kP_limelight;
         outputPower = clamp(outputPower, -0.35, 0.35);
         if(currentPositionTicks>=maxSafeTicks && outputPower>0){
