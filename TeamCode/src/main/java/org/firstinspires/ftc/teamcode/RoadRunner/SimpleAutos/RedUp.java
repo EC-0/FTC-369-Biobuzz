@@ -51,7 +51,7 @@ public class RedUp extends LinearOpMode {
         limelight.switchPipeline(1);
 
         Action startToGarden = drivetrain.actionBuilder(initialPose)
-                .strafeToLinearHeading(new Vector2d(62, -62), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(62, -62), Math.toRadians(280))
                 .build();
 
         Action gardenToShoot = drivetrain.actionBuilder(garden)
@@ -164,6 +164,8 @@ public class RedUp extends LinearOpMode {
 
         // goes back to start
         Actions.runBlocking(gardentostart);
+
+        Actions.runBlocking(new SleepAction(0.5));
 
         // either waits 6 seconds or until it stops detecting april tags
         Actions.runBlocking(waitForTip);

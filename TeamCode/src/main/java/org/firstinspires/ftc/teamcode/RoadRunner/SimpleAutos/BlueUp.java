@@ -33,10 +33,10 @@ public class BlueUp extends LinearOpMode {
     Intake intake;
     RobotLocalizer localizer;
     BackgroundActions ba;
-    Pose2d initialPose = new Pose2d(-62, 12, Math.toRadians(270));
-    Pose2d garden = new Pose2d(-62, 62, Math.toRadians(270));
-    Pose2d shoot = new Pose2d(62, 45, Math.toRadians(270));
-    Pose2d park = new Pose2d(25, 62, Math.toRadians(270));
+    Pose2d initialPose = new Pose2d(62, -12, Math.toRadians(270));
+    Pose2d garden = new Pose2d(62, -62, Math.toRadians(270));
+    Pose2d shoot = new Pose2d(-62, -45, Math.toRadians(270));
+    Pose2d park = new Pose2d(-25, -62, Math.toRadians(270));
     @Override
     public void runOpMode() throws InterruptedException {
         limelight = new Limelight(hardwareMap);
@@ -51,31 +51,31 @@ public class BlueUp extends LinearOpMode {
         limelight.switchPipeline(1);
 
         Action startToGarden = drivetrain.actionBuilder(initialPose)
-                .strafeToLinearHeading(new Vector2d(-62, 62), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-62, 62), Math.toRadians(100))
                 .build();
 
         Action gardenToShoot = drivetrain.actionBuilder(garden)
-                .strafeToLinearHeading(new Vector2d(-62, 50), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(62, 45), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-62, 50), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(62, 45), Math.toRadians(90))
                 .build();
 
         Action shootToGarden = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(-62, 50), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(62, 62), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-62, 50), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(62, 62), Math.toRadians(90))
                 .build();
 
         Action shootToPark = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(25, 45), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(25, 62), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(25, 45), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(25, 62), Math.toRadians(90))
                 .build();
 
         Action gardenToPark = drivetrain.actionBuilder(garden)
-                .strafeToLinearHeading(new Vector2d(-62, 40), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(25, 62), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-62, 40), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(25, 62), Math.toRadians(90))
                 .build();
 
         Action gardenToStart = drivetrain.actionBuilder(garden)
-                .strafeToLinearHeading(new Vector2d(-62,12), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-62,12), Math.toRadians(90))
                 .build();
 
         RaceAction starttogarden = new RaceAction(
@@ -164,6 +164,8 @@ public class BlueUp extends LinearOpMode {
 
         // goes back to start
         Actions.runBlocking(gardentostart);
+
+        Actions.runBlocking(new SleepAction(0.5));
 
         // either waits 6 seconds or until it stops detecting april tags
         Actions.runBlocking(waitForTip);
