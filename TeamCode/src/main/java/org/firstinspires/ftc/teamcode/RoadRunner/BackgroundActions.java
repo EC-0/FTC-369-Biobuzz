@@ -7,25 +7,29 @@ import androidx.annotation.NonNull;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
 
+import org.firstinspires.ftc.teamcode.MecanumDrive;
 import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.Subsystems.RobotLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
+import org.firstinspires.ftc.teamcode.RoadRunner.PoseStorage;
 
 public class BackgroundActions {
     Turret turret;
     RobotLocalizer localizer;
+    MecanumDrive drivetrain;
     Limelight limelight;
     Shooter shooter;
     Stopper stopper;
 
-    public BackgroundActions(Turret turret, RobotLocalizer localizer, Limelight limelight, Shooter shooter, Stopper stopper) {
+    public BackgroundActions(Turret turret, RobotLocalizer localizer, Limelight limelight, Shooter shooter, Stopper stopper, MecanumDrive drivetrain) {
         this.turret = turret;
         this.localizer = localizer;
         this.limelight = limelight;
         this.shooter = shooter;
         this.stopper = stopper;
+        this.drivetrain = drivetrain;
     }
 
     // the aiming part of the turret
@@ -82,6 +86,7 @@ public class BackgroundActions {
                 localizer.updateBotPosition();
                 limelight.getClosest();
                 turret.update(localizer.angleToGoal());
+                PoseStorage.savedPose = localizer.getBotPose();
                 return true;
             }
         };

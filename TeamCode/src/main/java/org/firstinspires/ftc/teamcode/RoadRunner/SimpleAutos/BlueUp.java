@@ -46,7 +46,7 @@ public class BlueUp extends LinearOpMode {
         stopper = new Stopper(hardwareMap);
         intake = new Intake(hardwareMap);
         localizer = new RobotLocalizer(hardwareMap ,initialPose, RobotLocalizer.allianceColor.RED);
-        ba = new BackgroundActions(turret, localizer, limelight, shooter, stopper);
+        ba = new BackgroundActions(turret, localizer, limelight, shooter, stopper,drivetrain);
 
         limelight.switchPipeline(1);
 

@@ -1,9 +1,12 @@
 package org.firstinspires.ftc.teamcode.RoadRunner.SimpleAutos;
 
+import androidx.annotation.NonNull;
+
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.RaceAction;
+import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
@@ -21,6 +24,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.RobotLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
+import org.firstinspires.ftc.teamcode.RoadRunner.PoseStorage;
 
 @Autonomous (name = "RedUp")
 public class RedUp extends LinearOpMode {
@@ -46,7 +50,7 @@ public class RedUp extends LinearOpMode {
         stopper = new Stopper(hardwareMap);
         intake = new Intake(hardwareMap);
         localizer = new RobotLocalizer(hardwareMap ,initialPose, RobotLocalizer.allianceColor.RED);
-        ba = new BackgroundActions(turret, localizer, limelight, shooter, stopper);
+        ba = new BackgroundActions(turret, localizer, limelight, shooter, stopper, drivetrain);
 
         limelight.switchPipeline(1);
 
