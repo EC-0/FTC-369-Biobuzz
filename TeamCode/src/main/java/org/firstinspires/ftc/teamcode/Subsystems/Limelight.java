@@ -11,10 +11,9 @@ import java.util.Set;
 
 public class Limelight {
     public Limelight3A limelighter;
-    double targetHeight = 65.6, cameraHeight = 12.37051181, cameraAngle = 45;
+    double targetHeight = 65.6, cameraHeight = 12.6718409449, cameraAngle = 45;
     double deltaHeight = targetHeight - cameraHeight;
     double pitchAngle;
-
     Integer bestId = null;
     Double lowestDistance = null;
     double bestTx = 0.0;
