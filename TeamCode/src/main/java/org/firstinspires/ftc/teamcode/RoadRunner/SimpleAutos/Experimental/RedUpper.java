@@ -26,7 +26,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 import org.firstinspires.ftc.teamcode.RoadRunner.PoseStorage;
 
-@Autonomous (name = "RedUpper")
+@Autonomous (name = "RedUp w/ Pose Tracking")
 public class RedUpper extends LinearOpMode {
     double shootTime = 3, tipTime = 3.5, lenience = 50, targetVelocity = 1650;
     Limelight limelight;
@@ -172,7 +172,7 @@ public class RedUpper extends LinearOpMode {
                             }
                         },
                         starttogarden,
-                        gardentoshoot,
+                        gardentostart,
                         new SleepAction(0.5),
                         waitForTip,
                         new Action() {
@@ -232,7 +232,7 @@ public class RedUpper extends LinearOpMode {
                                     return false;
                                 }
                             },
-                            startToGarden,
+                            starttogarden,
                             gardenToPark
                     ),
                     new Action() {
