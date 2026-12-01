@@ -56,10 +56,6 @@ public class Shooter{
         // fly2.setVelocity(pid.calculate(fly2.getVelocity()));
     }
 
-    public void mobileShoot(){
-
-    }
-
     public void setPIDTarget(double targetVelocity){
         this.targetVelocity = targetVelocity;
     }
