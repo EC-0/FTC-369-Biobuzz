@@ -62,7 +62,7 @@ public class BlueUpper extends LinearOpMode {
                 .build();
 
         Action gardenToShoot = drivetrain.actionBuilder(garden)
-                .strafeToLinearHeading(new Vector2d(-62, 50), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(-62, 45), Math.toRadians(90))
                 .strafeToLinearHeading(new Vector2d(62, 45), Math.toRadians(90))
                 .build();
 
@@ -256,7 +256,7 @@ public class BlueUpper extends LinearOpMode {
                                     new Action() {
                                         @Override
                                         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                            turret.update(2);
+                                            turret.update(-2);
                                             return true;
                                         }
                                     }
@@ -304,7 +304,7 @@ public class BlueUpper extends LinearOpMode {
                                 new Action() {
                                     @Override
                                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                        shooter.setPIDTarget(1575);
+                                        shooter.setPIDTarget(1525);
                                         shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
                                         return false;
                                     }
@@ -318,7 +318,7 @@ public class BlueUpper extends LinearOpMode {
                                     }
                                 },
                                 new RaceAction(
-                                        ba.combinedActions(1575),
+                                        ba.combinedActions(1525),
                                         ba.stopperAction(0.1),
                                         new SleepAction(shootTime)
                                 ),
@@ -336,7 +336,7 @@ public class BlueUpper extends LinearOpMode {
                                         new Action() {
                                             @Override
                                             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                                turret.update(2);
+                                                turret.update(-2);
                                                 return true;
                                             }
                                         }
@@ -393,7 +393,7 @@ public class BlueUpper extends LinearOpMode {
                                         new Action() {
                                             @Override
                                             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                                turret.update(2);
+                                                turret.update(-2);
                                                 return true;
                                             }
                                         }

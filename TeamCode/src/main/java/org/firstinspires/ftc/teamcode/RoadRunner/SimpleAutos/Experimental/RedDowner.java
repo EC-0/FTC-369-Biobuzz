@@ -195,7 +195,7 @@ public class RedDowner extends LinearOpMode {
                                     new Action() {
                                         @Override
                                         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                            turret.update(2);
+                                            turret.update(-2);
                                             return true;
                                         }
                                     }
@@ -294,7 +294,7 @@ public class RedDowner extends LinearOpMode {
                                         new Action() {
                                             @Override
                                             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                                turret.update(2);
+                                                turret.update(-2);
                                                 return true;
                                             }
                                         }
@@ -352,7 +352,7 @@ public class RedDowner extends LinearOpMode {
                                         new Action() {
                                             @Override
                                             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                                turret.update(2);
+                                                turret.update(-2);
                                                 return true;
                                             }
                                         }
