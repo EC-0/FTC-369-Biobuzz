@@ -148,6 +148,7 @@ public class RedDowner extends LinearOpMode {
                 new Action() {
                     @Override
                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                        localizer.updateBotPosition();
                         PoseStorage.savedPose = localizer.getBotPose();
                         return true;
                     }
@@ -163,7 +164,7 @@ public class RedDowner extends LinearOpMode {
                             new Action() {
                                 @Override
                                 public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                    shooter.setPIDTarget(1900);
+                                    shooter.setPIDTarget(1560);
                                     shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
                                     return false;
                                 }
@@ -177,7 +178,7 @@ public class RedDowner extends LinearOpMode {
                                 }
                             },
                             new RaceAction(
-                                    ba.combinedActions(1900),
+                                    ba.combinedActions(1560),
                                     ba.stopperAction(0.1),
                                     new SleepAction(shootTime)
                             ),
@@ -194,6 +195,7 @@ public class RedDowner extends LinearOpMode {
                     new Action() {
                         @Override
                         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                            localizer.updateBotPosition();
                             PoseStorage.savedPose = localizer.getBotPose();
                             return true;
                         }
@@ -234,6 +236,7 @@ public class RedDowner extends LinearOpMode {
                     new Action() {
                         @Override
                         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                            localizer.updateBotPosition();
                             PoseStorage.savedPose = localizer.getBotPose();
                             return true;
                         }
@@ -250,7 +253,7 @@ public class RedDowner extends LinearOpMode {
                                     @Override
                                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {
                                         // waits until flywheel power is good
-                                        shooter.setPIDTarget(1900);
+                                        shooter.setPIDTarget(1600);
                                         shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
                                         return false;
                                     }
@@ -264,7 +267,7 @@ public class RedDowner extends LinearOpMode {
                                     }
                                 },
                                 new RaceAction(
-                                        ba.combinedActions(1900),
+                                        ba.combinedActions(1600),
                                         ba.stopperAction(0.1),
                                         new SleepAction(shootTime)
                                 ),
@@ -282,6 +285,7 @@ public class RedDowner extends LinearOpMode {
                         new Action() {
                             @Override
                             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                localizer.updateBotPosition();
                                 PoseStorage.savedPose = localizer.getBotPose();
                                 return true;
                             }
@@ -298,7 +302,7 @@ public class RedDowner extends LinearOpMode {
                                 new Action() {
                                     @Override
                                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                        shooter.setPIDTarget(1900);
+                                        shooter.setPIDTarget(1560);
                                         shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
                                         return false;
                                     }
@@ -312,7 +316,7 @@ public class RedDowner extends LinearOpMode {
                                     }
                                 },
                                 new RaceAction(
-                                        ba.combinedActions(1900),
+                                        ba.combinedActions(1560),
                                         ba.stopperAction(0.1),
                                         new SleepAction(shootTime)
                                 ),
@@ -330,6 +334,7 @@ public class RedDowner extends LinearOpMode {
                         new Action() {
                             @Override
                             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                localizer.updateBotPosition();
                                 PoseStorage.savedPose = localizer.getBotPose();
                                 return true;
                             }
@@ -337,5 +342,6 @@ public class RedDowner extends LinearOpMode {
                 ));
             }
         }
+        PoseStorage.savedPose = localizer.getBotPose();
     }
 }

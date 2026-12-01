@@ -25,10 +25,12 @@ import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 import org.firstinspires.ftc.teamcode.RoadRunner.PoseStorage;
+import org.firstinspires.ftc.teamcode.Subsystems.FlowerIntake;
 
 @Autonomous (name = "RedUp w/ Pose Tracking")
 public class RedUpper extends LinearOpMode {
     double shootTime = 3, tipTime = 3.5, lenience = 50, targetVelocity = 1650;
+    FlowerIntake flowerIntake;
     Limelight limelight;
     MecanumDrive drivetrain;
     Turret turret;
@@ -38,11 +40,12 @@ public class RedUpper extends LinearOpMode {
     RobotLocalizer localizer;
     BackgroundActions ba;
     Pose2d initialPose = new Pose2d(62, -12, Math.toRadians(270));
-    Pose2d garden = new Pose2d(62, -62, Math.toRadians(270));
+    Pose2d garden = new Pose2d(62, -58, Math.toRadians(270));
     Pose2d shoot = new Pose2d(-62, -45, Math.toRadians(270));
     Pose2d park = new Pose2d(-25, -62, Math.toRadians(270));
     @Override
     public void runOpMode() throws InterruptedException {
+        flowerIntake = new FlowerIntake(hardwareMap);
         limelight = new Limelight(hardwareMap);
         drivetrain = new MecanumDrive(hardwareMap, initialPose);
         turret = new Turret(hardwareMap);
@@ -55,7 +58,7 @@ public class RedUpper extends LinearOpMode {
         limelight.switchPipeline(1);
 
         Action startToGarden = drivetrain.actionBuilder(initialPose)
-                .strafeToLinearHeading(new Vector2d(62, -62), Math.toRadians(280))
+                .strafeToLinearHeading(new Vector2d(62, -58), Math.toRadians(270))
                 .build();
 
         Action gardenToShoot = drivetrain.actionBuilder(garden)
@@ -65,7 +68,7 @@ public class RedUpper extends LinearOpMode {
 
         Action shootToGarden = drivetrain.actionBuilder(shoot)
                 .strafeToLinearHeading(new Vector2d(62, -50), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(-62, -62), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(62, -58), Math.toRadians(270))
                 .build();
 
         Action shootToPark = drivetrain.actionBuilder(shoot)
@@ -171,8 +174,22 @@ public class RedUpper extends LinearOpMode {
                                 return false;
                             }
                         },
+                        new Action() {
+                            @Override
+                            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                flowerIntake.setFlowerIntake(0.2);
+                                return false;
+                            }
+                        },
                         starttogarden,
                         gardentostart,
+                        new Action() {
+                            @Override
+                            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                flowerIntake.setFlowerIntake(0.7);
+                                return false;
+                            }
+                        },
                         new SleepAction(0.5),
                         waitForTip,
                         new Action() {
@@ -190,6 +207,7 @@ public class RedUpper extends LinearOpMode {
                 new Action() {
                     @Override
                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                        localizer.updateBotPosition();
                         PoseStorage.savedPose = localizer.getBotPose();
                         return true;
                     }
@@ -238,6 +256,7 @@ public class RedUpper extends LinearOpMode {
                     new Action() {
                         @Override
                         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                            localizer.updateBotPosition();
                             PoseStorage.savedPose = localizer.getBotPose();
                             return true;
                         }
@@ -260,6 +279,7 @@ public class RedUpper extends LinearOpMode {
                     new Action() {
                         @Override
                         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                            localizer.updateBotPosition();
                             PoseStorage.savedPose = localizer.getBotPose();
                             return true;
                         }
@@ -303,7 +323,15 @@ public class RedUpper extends LinearOpMode {
                                     }
                                 },
                                 shootToPark
-                        )
+                        ),
+                        new Action() {
+                            @Override
+                            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                localizer.updateBotPosition();
+                                PoseStorage.savedPose = localizer.getBotPose();
+                                return true;
+                            }
+                        }
                 ));
             }
             else {
@@ -320,7 +348,7 @@ public class RedUpper extends LinearOpMode {
                                         return false;
                                     }
                                 },
-                                new SleepAction(2.0),
+                                new SleepAction(1.0),
                                 new Action() {
                                     @Override
                                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -347,6 +375,7 @@ public class RedUpper extends LinearOpMode {
                         new Action() {
                             @Override
                             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                localizer.updateBotPosition();
                                 PoseStorage.savedPose = localizer.getBotPose();
                                 return true;
                             }
@@ -354,5 +383,6 @@ public class RedUpper extends LinearOpMode {
                 ));
             }
         }
+        PoseStorage.savedPose = localizer.getBotPose();
     }
 }
