@@ -39,8 +39,8 @@ public class BlueDowner extends LinearOpMode {
     Intake intake;
     RobotLocalizer localizer;
     BackgroundActions ba;
-    Pose2d initialPose = new Pose2d(-62,-10, Math.toRadians(270));
-    Pose2d shoot = new Pose2d(50, -50, Math.toRadians(270));
+    Pose2d initialPose = new Pose2d(62,10, Math.toRadians(90));
+    Pose2d shoot = new Pose2d(-50, 50, Math.toRadians(90));
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -50,7 +50,7 @@ public class BlueDowner extends LinearOpMode {
         turret = new Turret(hardwareMap);
         stopper = new Stopper(hardwareMap);
         intake = new Intake(hardwareMap);
-        localizer = new RobotLocalizer(hardwareMap ,initialPose, RobotLocalizer.allianceColor.RED);
+        localizer = new RobotLocalizer(hardwareMap ,initialPose, RobotLocalizer.allianceColor.BLUE);
         ba = new BackgroundActions(turret, localizer, limelight, shooter, stopper, drivetrain);
 
         limelight.switchPipeline(0);

@@ -39,10 +39,10 @@ public class BlueUpper extends LinearOpMode {
     Intake intake;
     RobotLocalizer localizer;
     BackgroundActions ba;
-    Pose2d initialPose = new Pose2d(62, -12, Math.toRadians(270));
-    Pose2d garden = new Pose2d(62, -58, Math.toRadians(270));
-    Pose2d shoot = new Pose2d(-62, -45, Math.toRadians(270));
-    Pose2d park = new Pose2d(-25, -62, Math.toRadians(270));
+    Pose2d initialPose = new Pose2d(-62, 12, Math.toRadians(90));
+    Pose2d garden = new Pose2d(-62, 58, Math.toRadians(90));
+    Pose2d shoot = new Pose2d(62, 45, Math.toRadians(90));
+    Pose2d park = new Pose2d(25, 62, Math.toRadians(90));
     @Override
     public void runOpMode() throws InterruptedException {
         flowerIntake = new FlowerIntake(hardwareMap);
@@ -52,7 +52,7 @@ public class BlueUpper extends LinearOpMode {
         shooter = new Shooter(hardwareMap);
         stopper = new Stopper(hardwareMap);
         intake = new Intake(hardwareMap);
-        localizer = new RobotLocalizer(hardwareMap ,initialPose, RobotLocalizer.allianceColor.RED);
+        localizer = new RobotLocalizer(hardwareMap ,initialPose, RobotLocalizer.allianceColor.BLUE);
         ba = new BackgroundActions(turret, localizer, limelight, shooter, stopper, drivetrain);
 
         limelight.switchPipeline(0);
