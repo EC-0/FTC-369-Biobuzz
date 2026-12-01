@@ -383,6 +383,7 @@ public class BlueUpper extends LinearOpMode {
                 ));
             }
         }
+        turret.update(2);
         PoseStorage.savedPose = localizer.getBotPose();
     }
 }

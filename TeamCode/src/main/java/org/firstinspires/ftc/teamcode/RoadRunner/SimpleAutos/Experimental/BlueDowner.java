@@ -342,6 +342,7 @@ public class BlueDowner extends LinearOpMode {
                 ));
             }
         }
+        turret.update(2);
         PoseStorage.savedPose = localizer.getBotPose();
     }
 }
