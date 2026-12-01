@@ -190,7 +190,16 @@ public class RedDowner extends LinearOpMode {
                                     return false;
                                 }
                             },
-                            startToPark
+                            new RaceAction(
+                                    startToPark,
+                                    new Action() {
+                                        @Override
+                                        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                            turret.update(2);
+                                            return true;
+                                        }
+                                    }
+                            )
                     ),
                     new Action() {
                         @Override
@@ -280,7 +289,16 @@ public class RedDowner extends LinearOpMode {
                                         return false;
                                     }
                                 },
-                                shootToPark
+                                new RaceAction(
+                                        shootToPark,
+                                        new Action() {
+                                            @Override
+                                            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                                turret.update(2);
+                                                return true;
+                                            }
+                                        }
+                                )
                         ),
                         new Action() {
                             @Override
@@ -329,7 +347,16 @@ public class RedDowner extends LinearOpMode {
                                         return false;
                                     }
                                 },
-                                startToPark
+                                new RaceAction(
+                                        startToPark,
+                                        new Action() {
+                                            @Override
+                                            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                                turret.update(2);
+                                                return true;
+                                            }
+                                        }
+                                )
                         ),
                         new Action() {
                             @Override

@@ -251,7 +251,16 @@ public class RedUpper extends LinearOpMode {
                                 }
                             },
                             starttogarden,
-                            gardenToPark
+                            new RaceAction(
+                                    gardenToPark,
+                                    new Action() {
+                                        @Override
+                                        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                            turret.update(2);
+                                            return true;
+                                        }
+                                    }
+                            )
                     ),
                     new Action() {
                         @Override
@@ -322,7 +331,16 @@ public class RedUpper extends LinearOpMode {
                                         return false;
                                     }
                                 },
-                                shootToPark
+                                new RaceAction(
+                                        shootToPark,
+                                        new Action() {
+                                            @Override
+                                            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                                turret.update(2);
+                                                return true;
+                                            }
+                                        }
+                                )
                         ),
                         new Action() {
                             @Override
@@ -370,7 +388,16 @@ public class RedUpper extends LinearOpMode {
                                     }
                                 },
                                 startToGarden,
-                                gardenToPark
+                                new RaceAction(
+                                        gardenToPark,
+                                        new Action() {
+                                            @Override
+                                            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                                turret.update(2);
+                                                return true;
+                                            }
+                                        }
+                                )
                         ),
                         new Action() {
                             @Override
