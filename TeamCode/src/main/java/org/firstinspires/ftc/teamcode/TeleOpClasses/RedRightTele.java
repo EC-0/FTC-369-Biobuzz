@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.MecanumDrive;
+import org.firstinspires.ftc.teamcode.RoadRunner.PoseStorage;
 import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
@@ -24,7 +25,7 @@ public class RedRightTele extends OpMode {
 
     @Override
     public void init() {
-        robot = new Robot(telemetry, hardwareMap, RobotLocalizer.allianceColor.RED, new Pose2d(68, -68, Math.toRadians(0)), gamepad1, gamepad2);
+        robot = new Robot(telemetry, hardwareMap, RobotLocalizer.allianceColor.RED, PoseStorage.savedPose, gamepad1, gamepad2);
         robot.start();}
 
     @Override

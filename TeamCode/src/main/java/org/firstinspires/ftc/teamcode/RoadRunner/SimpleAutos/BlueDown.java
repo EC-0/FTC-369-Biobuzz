@@ -1,0 +1,230 @@
+package org.firstinspires.ftc.teamcode.RoadRunner.SimpleAutos;
+
+import com.acmerobotics.roadrunner.Action;
+import com.acmerobotics.roadrunner.Pose2d;
+import com.acmerobotics.roadrunner.RaceAction;
+import com.acmerobotics.roadrunner.SleepAction;
+import com.acmerobotics.roadrunner.Vector2d;
+import com.acmerobotics.roadrunner.ftc.Actions;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+
+import org.firstinspires.ftc.teamcode.MecanumDrive;
+import org.firstinspires.ftc.teamcode.RoadRunner.BackgroundActions;
+import org.firstinspires.ftc.teamcode.Subsystems.Intake;
+import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
+import org.firstinspires.ftc.teamcode.Subsystems.PIDF_Controller;
+import org.firstinspires.ftc.teamcode.Subsystems.RobotLocalizer;
+import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
+import org.firstinspires.ftc.teamcode.Subsystems.Turret;
+
+@Autonomous (name = "BlueDown")
+public class BlueDown extends LinearOpMode {
+
+    double shootTime = 3, tipTime = 3.5, lenience = 50, targetVelocity;
+    Shooter shooter;
+
+    Limelight limelight;
+    MecanumDrive drivetrain;
+    Turret turret;
+    Stopper stopper;
+    Intake intake;
+    RobotLocalizer localizer;
+    BackgroundActions ba;
+    Pose2d initialPose = new Pose2d(62,10, Math.toRadians(270));
+    Pose2d shoot = new Pose2d(-50, 50, Math.toRadians(270));
+
+    @Override
+    public void runOpMode() throws InterruptedException {
+        shooter = new Shooter(hardwareMap);
+        limelight = new Limelight(hardwareMap);
+        drivetrain = new MecanumDrive(hardwareMap, initialPose);
+        turret = new Turret(hardwareMap);
+        stopper = new Stopper(hardwareMap);
+        intake = new Intake(hardwareMap);
+        localizer = new RobotLocalizer(hardwareMap ,initialPose, RobotLocalizer.allianceColor.RED);
+        ba = new BackgroundActions(turret, localizer, limelight, shooter, stopper,drivetrain);
+
+        limelight.switchPipeline(1);
+
+        Action startToPark = drivetrain.actionBuilder(initialPose)
+                .strafeToLinearHeading(new Vector2d(50,10), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(50,62), Math.toRadians(90))
+                .build();
+
+        Action startToShoot = drivetrain.actionBuilder(initialPose)
+                .strafeToLinearHeading(new Vector2d(50,10), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(50,50), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(-50,50), Math.toRadians(90))
+                .build();
+
+        Action shootToStart = drivetrain.actionBuilder(shoot)
+                .strafeToLinearHeading(new Vector2d(50,50), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(50,10), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(62,10), Math.toRadians(90))
+                .build();
+
+        Action shootToPark = drivetrain.actionBuilder(shoot)
+                .strafeToLinearHeading(new Vector2d(50,50), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(50,62), Math.toRadians(90))
+                .build();
+
+        RaceAction getReady = new RaceAction(
+                new SleepAction(3.0),
+                ba.combinedActions(1450)
+        );
+
+        RaceAction waitForTip = new RaceAction(
+                new SleepAction(tipTime + shootTime),
+                ba.getClosest(),
+                ba.getTag()
+        );
+
+        RaceAction starttoshoot = new RaceAction(
+                startToShoot,
+                ba.combinedActions(1450)
+        );
+
+        RaceAction shoottostart = new RaceAction(
+                shootToStart,
+                ba.combinedActions(1450)
+        );
+
+        RaceAction refresh = new RaceAction(
+                new SleepAction(1.0),
+                ba.combinedActions(1450)
+        );
+
+        RaceAction refreshAndWait = new RaceAction(
+                new SleepAction(shootTime),
+                ba.combinedActions(1450)
+        );
+
+        RaceAction shoot = new RaceAction(
+                ba.combinedActions(1450),
+                ba.stopperAction(0.1),
+                new SleepAction(shootTime)
+        );
+
+        waitForStart();
+
+        // starts intaking and starts up the stopper
+        stopper.setStopper(0.8);
+
+        intake.intakePower(0.9);
+
+        // has 3 seconds of setting up, by running the motor and aiming the turret
+        Actions.runBlocking(getReady);
+
+        // waits until either a certain amount of time passes or the robot spots the april tags
+        Actions.runBlocking(waitForTip);
+
+        telemetry.addData("ethans goober value", "9999");
+        telemetry.update();
+
+        // refreshes the limelight
+        limelight.getClosest();
+
+        telemetry.addData("currentagsisee", limelight.getTag());
+        telemetry.update();
+
+        // checks if the hive is tipped or not
+        if (limelight.getTag() != null) {
+
+            // refreshes aim and flywheel power
+            Actions.runBlocking(refresh);
+
+            // waits until the flywheel power is correct
+
+            // shoots
+            shooter.setPIDTarget(1900);
+            shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
+            Actions.runBlocking(new SleepAction(2.0));
+
+            intake.intakePower(0.9);
+
+            // shoots
+            Actions.runBlocking(new RaceAction(
+                    ba.combinedActions(1900),
+                    ba.stopperAction(0.1),
+                    new SleepAction(shootTime)
+            ));
+            stopper.setStopper(0.8);
+            intake.intakePower(0.0);
+
+            // parks
+            Actions.runBlocking(startToPark);
+        }
+        else {
+
+            telemetry.addData("dfghjkdfghjk", "dfghjklsdfghjk");
+            telemetry.update();
+
+            // goes to the shooting position
+            Actions.runBlocking(starttoshoot);
+
+            telemetry.addData("skbidi skbidi", "WAAAAH");
+            telemetry.update();
+
+            Actions.runBlocking(new SleepAction(1.5));
+
+            // refreshes the limelight
+            limelight.getClosest();
+
+            // checks if the hive is tipped or not
+            if (limelight.getTag() != null) {
+
+                // updates flywheel power and aim
+                Actions.runBlocking(refresh);
+
+                // waits until flywheel power is good
+                shooter.setPIDTarget(1900);
+                shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
+                Actions.runBlocking(new SleepAction(2.0));
+
+                intake.intakePower(0.9);
+
+                // shoots
+                Actions.runBlocking(new RaceAction(
+                        ba.combinedActions(1900),
+                        ba.stopperAction(0.1),
+                        new SleepAction(shootTime)
+                ));
+                stopper.setStopper(0.8);
+
+                intake.intakePower(0.0);
+
+                // parks
+                Actions.runBlocking(shootToPark);
+            }
+            else {
+                // goes back to start to shoot
+                Actions.runBlocking(shoottostart);
+
+                // updates flywheel power and aim
+                Actions.runBlocking(refresh);
+
+                // waits until flywheel power is good
+                shooter.setPIDTarget(1900);
+                shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
+                Actions.runBlocking(new SleepAction(1.0));
+
+                intake.intakePower(0.9);
+
+                // shoots
+                Actions.runBlocking(new RaceAction(
+                        ba.combinedActions(1900),
+                        ba.stopperAction(0.1),
+                        new SleepAction(shootTime)
+                ));
+                stopper.setStopper(0.8);
+
+                intake.intakePower(0.0);
+
+                // parks
+                Actions.runBlocking(startToPark);
+            }
+        }
+    }
+}
