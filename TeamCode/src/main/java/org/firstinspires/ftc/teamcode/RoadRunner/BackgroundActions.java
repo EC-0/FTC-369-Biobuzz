@@ -38,6 +38,9 @@ public class BackgroundActions {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
                 turret.update(localizer.angleToGoal());
+                if(limelight.getTag()!=null){
+                    turret.limelightTracking();;
+                }
                 return true;
             }
         };
@@ -60,6 +63,10 @@ public class BackgroundActions {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
                 localizer.updateBotPosition();
+                turret.update(localizer.angleToGoal());
+                if(limelight.getTag() != null){
+                    turret.limelightTracking();
+                }
                 return true;
             }
         };
@@ -86,6 +93,9 @@ public class BackgroundActions {
                 localizer.updateBotPosition();
                 limelight.getClosest();
                 turret.update(localizer.angleToGoal());
+                if(limelight.getTag()!=null){
+                    turret.limelightTracking();;
+                }
                 PoseStorage.savedPose = localizer.getBotPose();
                 return true;
             }
