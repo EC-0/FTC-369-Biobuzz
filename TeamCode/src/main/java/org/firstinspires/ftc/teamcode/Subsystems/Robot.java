@@ -125,10 +125,10 @@ public class Robot {
         }
 
         //Flower Intake find pos value if .1 or .9
-        if(gamepad2.dpadUpWasPressed()){
+        if(gamepad1.dpadUpWasPressed()){
             holdFlowerPose = .7;
         }
-        if(gamepad2.dpadDownWasPressed()){
+        if(gamepad1.dpadDownWasPressed()){
             holdFlowerPose = .2;
         }
 
