@@ -28,6 +28,7 @@ public class Robot {
     private ElapsedTime tagLostTimer = new ElapsedTime();
     private boolean usingLimelight = false;
     private boolean turretLockEnabled = false;
+    private boolean manualTurret = false;
     private double holdFlowerPose = .7;
 
     public Robot(Telemetry telemetry, HardwareMap hardwareMap, RobotLocalizer.allianceColor allianceColor, Pose2d startPose, Gamepad gamepad1, Gamepad gamepad2){
@@ -64,7 +65,7 @@ public class Robot {
 
         drive.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.left_trigger,
                 gamepad1.right_trigger);
-        if (turretLockEnabled) {
+        if (turretLockEnabled && !manualTurret) {
             if (limelight.getTag() != null) {
                 tagLostTimer.reset();
                 usingLimelight = true;
@@ -88,6 +89,17 @@ public class Robot {
             usingLimelight = false;
             telemetry.addData("Turret Lock", "DISABLED");
             turret.setPowerRaw(0);
+        }
+        if(gamepad2.left_trigger > 0.1){
+            turret.setPowerRaw(.5*-gamepad2.left_trigger);
+            manualTurret = true;
+        }
+        else{
+            manualTurret = false;
+        }
+
+        if(gamepad2.startWasPressed()){
+            turret.resetEncoder();
         }
 
         if (gamepad2.leftBumperWasPressed()) {
@@ -134,7 +146,7 @@ public class Robot {
         if (gamepad2.yWasPressed()) {
             turret.setPowerRaw(0);
         }
-        if (gamepad2.yWasPressed()) {
+        if (gamepad2.backWasPressed()) {
             currentBotPose = new Pose2d(68, -68, 90);
         }
 

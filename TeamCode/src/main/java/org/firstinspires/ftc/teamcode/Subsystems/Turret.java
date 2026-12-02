@@ -178,7 +178,10 @@ public class Turret {
         targetVelTicksPerSec = (filteredTargetTicks - lastTargetTicks) / dt;
         lastTargetTicks = filteredTargetTicks;
     }
-
+    public void resetEncoder(){
+        turret.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        turret.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+    }
     public boolean isOnTarget(double degTolerance) {
         double tickDiff = Math.abs(turret.getCurrentPosition() - filteredTargetTicks);
         return (tickDiff / ticksPerDegree) < degTolerance;
