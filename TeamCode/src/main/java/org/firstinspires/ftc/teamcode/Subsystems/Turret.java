@@ -113,10 +113,10 @@ public class Turret {
              return;
         }
         double kP_limelight = 0.0045; //flip to -tx if turns away from tag
-        double kD_limelight = 0.001;
+        double kD_limelight = 0.000001;
         double dt = (System.nanoTime()-prevTimeNano)/1e-9;
         double derivative = (limelight.getTx()-previousTxError)/dt;
-        double outputPower = limelight.getTx() * kP_limelight + (kD_limelight/derivative);
+        double outputPower = limelight.getTx() * kP_limelight + (kD_limelight*derivative);
         outputPower = clamp(outputPower, -0.35, 0.35);
         if(currentPositionTicks>=maxSafeTicks && outputPower>0){
             outputPower = 0;
