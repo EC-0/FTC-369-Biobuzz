@@ -72,13 +72,13 @@ public class BlueUpper extends LinearOpMode {
                 .build();
 
         Action shootToPark = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(25, 45), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(25, 62), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(25, 45), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(25, 62), Math.toRadians(270))
                 .build();
 
         Action gardenToPark = drivetrain.actionBuilder(garden)
-                .strafeToLinearHeading(new Vector2d(-62, 40), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(25, 62), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(-62, 40), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(25, 62), Math.toRadians(270))
                 .build();
 
         Action gardenToStart = drivetrain.actionBuilder(garden)
