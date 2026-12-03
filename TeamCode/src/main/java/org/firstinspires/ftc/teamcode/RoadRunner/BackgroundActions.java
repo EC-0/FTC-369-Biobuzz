@@ -85,16 +85,18 @@ public class BackgroundActions {
 
     // combines update(), setTurretPower() and getClosest()
     public Action combinedActions(double vel) {
-        return  new Action() {
+        return new Action() {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
                 shooter.setPIDTarget(vel);
                 shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
-                localizer.updateBotPosition();
+//                localizer.updateBotPosition();
                 limelight.getClosest();
-                turret.update(localizer.angleToGoal());
-                if(limelight.getTag()!=null){
-                    turret.limelightTracking();;
+                if (limelight.getTag() != null) {
+                    turret.limelightTracking();
+                }
+                else {
+                    turret.update(localizer.angleToGoal());
                 }
                 PoseStorage.savedPose = localizer.getBotPose();
                 return true;
