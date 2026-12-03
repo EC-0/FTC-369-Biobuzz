@@ -92,10 +92,11 @@ public class BackgroundActions {
                 shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
 //                localizer.updateBotPosition();
                 limelight.getClosest();
-                turret.update(localizer.angleToGoal());
                 if (limelight.getTag() != null) {
                     turret.limelightTracking();
-                    ;
+                }
+                else {
+                    turret.update(localizer.angleToGoal());
                 }
                 PoseStorage.savedPose = localizer.getBotPose();
                 return true;
