@@ -74,7 +74,7 @@ public class BlueDowner extends LinearOpMode {
 
         Action shootToPark = drivetrain.actionBuilder(shoot)
                 .strafeToLinearHeading(new Vector2d(50,50), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(45,62), Math.toRadians(27t a0))
+                .strafeToLinearHeading(new Vector2d(45,62), Math.toRadians(270))
                 .build();
 
         RaceAction getReady = new RaceAction(
