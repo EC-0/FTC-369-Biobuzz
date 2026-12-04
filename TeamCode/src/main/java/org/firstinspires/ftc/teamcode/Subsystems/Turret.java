@@ -106,7 +106,7 @@ public class Turret {
             turret.setPower(0);
             return;
         }
-        double kP_limelight = 0.0125; //flip to -tx if turns away from tag
+        double kP_limelight = 0.0085; //flip to -tx if turns away from tag
         double outputPower = limelight.getTx() * kP_limelight;
         outputPower = clamp(outputPower, -0.35, 0.35);
         if(currentPositionTicks>=maxSafeTicks && outputPower>0){

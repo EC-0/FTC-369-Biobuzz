@@ -98,7 +98,7 @@ public class Robot {
             manualTurret = false;
         }
 
-        if(gamepad2.startWasPressed()){
+        if(gamepad2.rightStickButtonWasPressed()){
             turret.resetEncoder();
         }
 
@@ -116,20 +116,21 @@ public class Robot {
             stopper.setStopper(.1);
         } else if (gamepad2.a) {
             intake.intakePower(0.6);
-            stopper.setStopper(.4);
+            stopper.setStopper(.34);
         } else if (gamepad2.b) {
             intake.intakePower(-.8);
         } else {
             intake.intakePower(0.0);
-            stopper.setStopper(.4);
+            stopper.setStopper(.34);
         }
 
         //Flower Intake find pos value if .1 or .9
-        if(gamepad1.dpadUpWasPressed()){
-            holdFlowerPose = .7;
-        }
-        if(gamepad1.dpadDownWasPressed()){
-            holdFlowerPose = .2;
+        if(gamepad1.leftBumperWasPressed()) {
+            if (holdFlowerPose == .7) {
+                holdFlowerPose = .2;
+            } else {
+                holdFlowerPose = .7;
+            }
         }
 
         flowerIntake.setFlowerIntake(holdFlowerPose);
