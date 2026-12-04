@@ -12,9 +12,6 @@ public class Turret {
     DcMotorEx turret;
     Limelight limelight;
     PIDF_Controller turretPid;
-    //IDF_Controller limelightPID;
-    double previousTxError = 0;
-    long prevTimeNano = System.nanoTime();
 
     private final double totalTurnTicks = 1544;
     private final double totalDegrees = 320.0;
@@ -41,8 +38,6 @@ public class Turret {
     private static final double TARGET_ALPHA = 0.125;
 
 
-
-
     public Turret(HardwareMap hardwareMap) {
 
         //fly2 = hardwareMap.get(DcMotorEx.class, "fly2");
@@ -56,7 +51,6 @@ public class Turret {
         turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         turretPid = new PIDF_Controller(0.003, 0, 0.0002, 0, 0);
-       // limelightPID = new PIDF_Controller(0.0045,0.0, 0.0001, 0, 0);
     }
 
     public void setPowerRaw(double power) {
@@ -110,13 +104,10 @@ public class Turret {
         }
         if(Math.abs(limelight.bestTx)<1.5){
             turret.setPower(0);
-             return;
+            return;
         }
-        double kP_limelight = 0.0095; //flip to -tx if turns away from tag
-        double kD_limelight = 0.0003;
-        double dt = (System.nanoTime()-prevTimeNano)/1e9;
-        double derivative = (limelight.getTx()-previousTxError)/dt;
-        double outputPower = limelight.getTx() * kP_limelight + (kD_limelight*derivative);
+        double kP_limelight = 0.0125; //flip to -tx if turns away from tag
+        double outputPower = limelight.getTx() * kP_limelight;
         outputPower = clamp(outputPower, -0.35, 0.35);
         if(currentPositionTicks>=maxSafeTicks && outputPower>0){
             outputPower = 0;
@@ -124,8 +115,6 @@ public class Turret {
         if(currentPositionTicks <= minSafeTicks && outputPower <0){
             outputPower = 0;
         }
-        prevTimeNano = System.nanoTime();
-        previousTxError = limelight.getTx();
         turret.setPower(outputPower);
     }
 

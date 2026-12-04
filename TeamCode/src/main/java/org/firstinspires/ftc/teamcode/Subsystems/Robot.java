@@ -30,7 +30,6 @@ public class Robot {
     private boolean turretLockEnabled = false;
     private boolean manualTurret = false;
     private double holdFlowerPose = .7;
-    private double stopperPos=0;
 
     public Robot(Telemetry telemetry, HardwareMap hardwareMap, RobotLocalizer.allianceColor allianceColor, Pose2d startPose, Gamepad gamepad1, Gamepad gamepad2){
         drive = new Drivetrain(hardwareMap);
@@ -91,8 +90,7 @@ public class Robot {
             telemetry.addData("Turret Lock", "DISABLED");
             turret.setPowerRaw(0);
         }
-
-        if(gamepad2.left_trigger > 0.3){
+        if(gamepad2.left_trigger > 0.1){
             turret.setPowerRaw(.5*-gamepad2.left_trigger);
             manualTurret = true;
         }
@@ -118,28 +116,20 @@ public class Robot {
             stopper.setStopper(.1);
         } else if (gamepad2.a) {
             intake.intakePower(0.6);
-            stopper.setStopper(.34);
+            stopper.setStopper(.4);
         } else if (gamepad2.b) {
             intake.intakePower(-.8);
         } else {
             intake.intakePower(0.0);
-            stopper.setStopper(.34);
+            stopper.setStopper(.4);
         }
-//        if(gamepad1.dpadUpWasPressed()){
-//            stopperPos+=.01;
-//        }
-//        if(gamepad1.dpadDownWasPressed()){
-//            stopperPos-=.01;
-//        }
-//        stopper.setStopper(stopperPos);
 
         //Flower Intake find pos value if .1 or .9
-        if(gamepad1.leftBumperWasPressed()) {
-            if (holdFlowerPose == .7) {
-                holdFlowerPose = .2;
-            } else {
-                holdFlowerPose = .7;
-            }
+        if(gamepad1.dpadUpWasPressed()){
+            holdFlowerPose = .7;
+        }
+        if(gamepad1.dpadDownWasPressed()){
+            holdFlowerPose = .2;
         }
 
         flowerIntake.setFlowerIntake(holdFlowerPose);
@@ -173,7 +163,6 @@ public class Robot {
         telemetry.addData("distance from goal", distanceToGoal);
         telemetry.addData("Distance from April Tag", limelight.getDistance());
         telemetry.addData("LIMELIGHT", limelight.getTag());
-//        telemetry.addData("stopperPos", stopperPos);
 //        telemetry.addData("Shooter Mode", turret.getShooterMode());
         dash.sendTelemetryPacket(packet);
         telemetry.update();
