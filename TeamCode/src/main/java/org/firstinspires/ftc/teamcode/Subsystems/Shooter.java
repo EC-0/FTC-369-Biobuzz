@@ -19,6 +19,7 @@ public class Shooter{
     private double kP = 0.005; //proportional
     private final double kI = 0.0004; //integral
     private double kD = 0.000012; //derivative
+    private double verticalTranslation;
 
 
     public Shooter(HardwareMap hardwareMap){
@@ -55,7 +56,7 @@ public class Shooter{
     }
     public void regression(double distanceToHive) {
         //double targetVelocity = 10.31616 * distanceToHive + 945.07026;
-        targetVelocity = 3.36048 * distanceToHive +1300.87065;
+        targetVelocity = 3.36048 * distanceToHive +1300.87065+verticalTranslation;
         setPIDTarget(targetVelocity);
         fly1.setPower(shooterPID(fly1.getVelocity()));
         // fly2.setVelocity(pid.calculate(fly2.getVelocity()));
@@ -101,6 +102,10 @@ public class Shooter{
     }
     public double getFlyPower() {
         return flyPower;
+    }
+
+    public void setVerticalTranslation(double increment){
+        verticalTranslation+=increment;
     }
 
     public double getShooterVelocity(){

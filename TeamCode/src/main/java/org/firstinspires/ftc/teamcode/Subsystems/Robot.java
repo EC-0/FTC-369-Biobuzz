@@ -150,6 +150,12 @@ public class Robot {
         if (gamepad2.backWasPressed()) {
             currentBotPose = new Pose2d(68, -68, 90);
         }
+        if(gamepad2.dpadUpWasPressed()){
+            shooter.setVerticalTranslation(20);
+        }
+        if(gamepad2.dpadDownWasPressed()){
+            shooter.setVerticalTranslation(-20);
+        }
 
         telemetry.addData("flyPower", shooter.getFlyPower());
         if (currentBotPose != null) {
@@ -159,7 +165,7 @@ public class Robot {
         }
 
         packet.put("Turret Actual Velocity", shooter.getShooterVelocity());
-        packet.put("Turret Desired Power", 3.36048 * distanceToGoal +1325.87065);
+        packet.put("Turret Desired Power", 3.36048 * distanceToGoal +1300.87065);
 
         telemetry.addData("distance from goal", distanceToGoal);
         telemetry.addData("Distance from April Tag", limelight.getDistance());
