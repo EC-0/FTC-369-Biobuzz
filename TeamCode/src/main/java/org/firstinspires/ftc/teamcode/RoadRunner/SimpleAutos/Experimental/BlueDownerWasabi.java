@@ -184,8 +184,18 @@ public class BlueDownerWasabi extends LinearOpMode {
                             return true;
                         }
                     }
-        )
+                )
         );
+        Actions.runBlocking(new RaceAction(
+                new SleepAction(5),
+                new Action() {
+                    @Override
+                    public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                        turret.update(-2);
+                        return true;
+                    }
+                }
+        ));
 
 
 //        turret.update(2);
