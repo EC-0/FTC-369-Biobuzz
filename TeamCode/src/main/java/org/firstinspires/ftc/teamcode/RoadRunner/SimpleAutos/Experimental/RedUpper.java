@@ -73,12 +73,12 @@ public class RedUpper extends LinearOpMode {
 
         Action shootToPark = drivetrain.actionBuilder(shoot)
                 .strafeToLinearHeading(new Vector2d(-25, -45), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(-25, -62), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(-25, -56), Math.toRadians(90))
                 .build();
 
         Action gardenToPark = drivetrain.actionBuilder(garden)
                 .strafeToLinearHeading(new Vector2d(62, -40), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(-25, -62), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(-25, -56), Math.toRadians(90))
                 .build();
 
         Action gardenToStart = drivetrain.actionBuilder(garden)
@@ -228,7 +228,19 @@ public class RedUpper extends LinearOpMode {
                                     return false;
                                 }
                             },
-                            new SleepAction(2.0),
+                            new RaceAction(
+                                    new SleepAction(2.0),
+                                    new Action() {
+                                        @Override
+                                        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                            shooter.setPIDTarget(1500);
+                                            shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
+                                            return true;
+                                        }
+                                    }
+
+                            ),
+
                             new Action() {
                                 @Override
                                 public boolean run(@NonNull TelemetryPacket telemetryPacket) {

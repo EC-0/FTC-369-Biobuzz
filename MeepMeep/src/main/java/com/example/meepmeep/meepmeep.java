@@ -18,9 +18,9 @@ public class meepmeep {
                 .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(62, -58, Math.toRadians(270)))
-                .strafeToLinearHeading(new Vector2d(62, -50), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(-62, -45), Math.toRadians(270))
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-5, -5, Math.toRadians(90)))
+                .strafeToLinearHeading(new Vector2d(50,-5), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(50,56), Math.toRadians(90))
                 .build());
 
         BufferedImage img = null;

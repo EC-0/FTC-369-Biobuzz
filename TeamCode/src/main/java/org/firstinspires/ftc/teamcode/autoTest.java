@@ -15,6 +15,7 @@ import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -26,7 +27,7 @@ import org.firstinspires.ftc.teamcode.MecanumDrive;
 
 // finished drive train auto V1
 
-@Autonomous(name = "autoTest")
+@Autonomous(name = "autoTest") @Disabled
 public class autoTest extends LinearOpMode {
     MecanumDrive driveTrain;
 

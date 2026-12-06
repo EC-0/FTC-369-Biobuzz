@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.TeleOpClasses;
 
 import android.graphics.drawable.PictureDrawable;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -16,7 +17,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.PIDF_Controller;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 
 @Config
-@TeleOp(name = "TestTurretPID")
+@TeleOp(name = "TestTurretPID") @Disabled
 public class TestTurretPIDTeleop extends OpMode {
 
     public static double kp = 0.0;
