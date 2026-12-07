@@ -13,8 +13,7 @@ public class MobileShoot {
     public final double actualDistance;
     public final boolean isValid;
 
-    public MobileShoot(double compensatedBotErrorDeg, double effectiveDistance,
-                       double actualDistance, boolean isValid) {
+    public MobileShoot(double compensatedBotErrorDeg, double effectiveDistance, double actualDistance, boolean isValid) {
         this.compensatedBotErrorDeg = compensatedBotErrorDeg;
         this.effectiveDistance = effectiveDistance;
         this.actualDistance = actualDistance;
