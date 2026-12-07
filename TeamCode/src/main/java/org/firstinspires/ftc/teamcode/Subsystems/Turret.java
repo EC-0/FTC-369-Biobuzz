@@ -149,6 +149,35 @@ public class Turret {
         }
         turret.setPower(outputPower);
     }
+    //For mobile shoot purposes, because the odom aiming takes a relative angle, we can just make this as a new method takes the mobile shoots relative angle of 20-340 degrees
+    public void setTargetAngle(double targetDeg) {
+        currentPositionTicks = turret.getCurrentPosition();
+        currentPositionDegrees = normalize360(minDegrees + currentPositionTicks / ticksPerDegree);
+
+        targetPositionTurretDegrees = clamp(targetDeg, safeMinDegrees, safeMaxDegrees);
+        targetPositionTurretTicks = (targetPositionTurretDegrees - minDegrees) * ticksPerDegree;
+
+        if (!filterInitialized) {
+            filteredTargetTicks = targetPositionTurretTicks;
+            filterInitialized = true;
+        } else {
+            filteredTargetTicks += TARGET_ALPHA * (targetPositionTurretTicks - filteredTargetTicks);
+        }
+
+        updateTargetVelocity();
+        turretPid.setTarget(filteredTargetTicks, targetVelTicksPerSec);
+        double outputPower = turretPid.calculate(currentPositionTicks);
+        outputPower = clamp(outputPower, -0.6, 0.6);
+
+        if (currentPositionTicks >= maxSafeTicks && outputPower > 0) {
+            outputPower = 0;
+        }
+        if (currentPositionTicks <= minSafeTicks && outputPower < 0) {
+            outputPower = 0;
+        }
+        turret.setPower(outputPower);
+    }
+
 
     private static double clamp(double x, double min, double max) {
         return Math.max(min, Math.min(max, x));
