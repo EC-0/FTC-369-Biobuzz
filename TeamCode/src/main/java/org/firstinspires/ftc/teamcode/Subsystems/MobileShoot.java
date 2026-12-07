@@ -20,9 +20,7 @@ public class MobileShoot {
         this.isValid = isValid;
     }
 
-    public static MobileShoot calculate(double robotX, double robotY, double robotHeadingRad,
-                                        double velocityX, double velocityY,
-                                        double goalX, double goalY) {
+    public static MobileShoot calculate(double robotX, double robotY, double robotHeadingRad, double velocityX, double velocityY, double goalX, double goalY) {
         double dx = goalX - robotX;
         double dy = goalY - robotY;
         double actualDist = Math.hypot(dx, dy);
