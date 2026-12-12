@@ -128,7 +128,7 @@ public class BlueDownPark extends LinearOpMode {
                     }
                 }
         ));
-        turret.update(2);
+        turret.update(-2);
         PoseStorage.savedPose = localizer.getBotPose();
     }
 }

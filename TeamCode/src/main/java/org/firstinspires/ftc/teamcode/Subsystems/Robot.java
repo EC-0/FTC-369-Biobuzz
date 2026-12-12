@@ -177,6 +177,7 @@ public class Robot {
         telemetry.addData("distance from goal", distanceToGoal);
         telemetry.addData("Distance from April Tag", limelight.getDistance());
         telemetry.addData("LIMELIGHT", limelight.getTag());
+        telemetry.addData("GOAL Y", localizer.GOAL_Y);
 //        telemetry.addData("Shooter Mode", turret.getShooterMode());
         dash.sendTelemetryPacket(packet);
         telemetry.update();
