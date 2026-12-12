@@ -101,7 +101,7 @@ public class RedUpper extends LinearOpMode {
         );
 
         RaceAction getReady = new RaceAction(
-                new SleepAction(3.0),
+                new SleepAction(2.0),
                 ba.update(),
                 ba.setTurretPower()
         );
@@ -154,7 +154,7 @@ public class RedUpper extends LinearOpMode {
                                 return false;
                             }
                         },
-                        new SleepAction(2.0),
+                        new SleepAction(1.0),
                         new Action() {
                             @Override
                             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -229,7 +229,7 @@ public class RedUpper extends LinearOpMode {
                                 }
                             },
                             new RaceAction(
-                                    new SleepAction(2.0),
+                                    new SleepAction(1.0),
                                     new Action() {
                                         @Override
                                         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -321,7 +321,7 @@ public class RedUpper extends LinearOpMode {
                                         return false;
                                     }
                                 },
-                                new SleepAction(2.0),
+                                new SleepAction(1.0),
                                 new Action() {
                                     @Override
                                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {

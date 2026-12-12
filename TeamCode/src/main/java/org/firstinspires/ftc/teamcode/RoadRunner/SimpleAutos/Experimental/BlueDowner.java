@@ -169,7 +169,7 @@ public class BlueDowner extends LinearOpMode {
                                     return false;
                                 }
                             },
-                            new SleepAction(2.0),
+                            new SleepAction(1.0),
                             new Action() {
                                 @Override
                                 public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -233,7 +233,7 @@ public class BlueDowner extends LinearOpMode {
                                     return false;
                                 }
                             },
-                            new SleepAction(1.5),
+                            new SleepAction(1.0),
                             new Action() {
                                 @Override
                                 public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -267,7 +267,7 @@ public class BlueDowner extends LinearOpMode {
                                         return false;
                                     }
                                 },
-                                new SleepAction(2.0),
+                                new SleepAction(1.0),
                                 new Action() {
                                     @Override
                                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {

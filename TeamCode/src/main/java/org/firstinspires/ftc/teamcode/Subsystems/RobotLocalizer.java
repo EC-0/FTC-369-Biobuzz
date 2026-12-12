@@ -59,6 +59,9 @@ public class RobotLocalizer {
         t.addData("relative angle:", targetRelativeAngle);
         t.addData("field angle", targetFieldAngle);
     }
+    public void goalXInc(double inc){
+        GOAL_Y+=inc;
+    }
     public void setBotPosition(Pose2d pose){
         drive.localizer.setPose(pose);
     }

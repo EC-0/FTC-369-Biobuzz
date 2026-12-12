@@ -112,7 +112,7 @@ public class Robot {
             drive.resetHeading();
         }
         if (gamepad1.a) {
-            intake.intakePower(0.9);
+            intake.intakePower(0.85);
             stopper.setStopper(.1);
         } else if (gamepad2.a) {
             intake.intakePower(0.6);
@@ -157,13 +157,20 @@ public class Robot {
             shooter.setVerticalTranslation(-20);
         }
 
+        if(gamepad2.dpadLeftWasPressed()){
+            localizer.goalXInc(-2);
+        }
+        if(gamepad2.dpadRightWasPressed()){
+            localizer.goalXInc(2);
+        }
+
+
         telemetry.addData("flyPower", shooter.getFlyPower());
         if (currentBotPose != null) {
             telemetry.addData("Robot X", currentBotPose.position.x);
             telemetry.addData("Robot Y", currentBotPose.position.y);
             telemetry.addData("Robot Heading", Math.toDegrees(currentBotPose.heading.log()));
         }
-
         packet.put("Turret Actual Velocity", shooter.getShooterVelocity());
         packet.put("Turret Desired Power", 3.36048 * distanceToGoal +1300.87065);
 
