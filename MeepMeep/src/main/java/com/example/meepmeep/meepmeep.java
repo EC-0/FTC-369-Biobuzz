@@ -18,10 +18,28 @@ public class meepmeep {
                 .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-5, -5, Math.toRadians(90)))
-                .strafeToLinearHeading(new Vector2d(50,-5), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(50,56), Math.toRadians(90))
-                .build());
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(62, -14, Math.toRadians(270)))
+                        .waitSeconds(4.5)
+                        .strafeToLinearHeading(new Vector2d(62, -59), Math.toRadians(270))
+                        .waitSeconds(0.5)
+                        .setTangent(Math.toRadians(110))
+                        .splineToConstantHeading(new Vector2d(38, -10), Math.toRadians(180))
+                        .splineToConstantHeading(new Vector2d(-48, -10), Math.toRadians(180))
+
+                        .waitSeconds(3)
+                        .strafeToLinearHeading(new Vector2d(-48, -20), Math.toRadians(180))
+                        .strafeToLinearHeading(new Vector2d(-56, -20), Math.toRadians(180))
+
+                        .waitSeconds(3)
+
+                        .strafeToLinearHeading(new Vector2d(-48, -20), Math.toRadians(180))
+                        .strafeToLinearHeading(new Vector2d(-48, -10), Math.toRadians(270))
+
+                        .waitSeconds(3)
+
+                        .strafeToLinearHeading(new Vector2d(-22, -58), Math.toRadians(90))
+
+                        .build());
 
         BufferedImage img = null;
         try {

@@ -5,6 +5,8 @@ import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
+
 import java.util.Formatter;
 import java.util.List;
 import java.util.Set;
@@ -70,6 +72,7 @@ public class Limelight {
     */
 
     public void getClosest(){
+
         //Okay so these instance variables resets the frames previous data
         bestId = null;
         lowestDistance = null;
