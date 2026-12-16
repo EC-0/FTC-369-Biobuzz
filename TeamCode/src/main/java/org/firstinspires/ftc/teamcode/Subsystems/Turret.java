@@ -98,11 +98,11 @@ public class Turret {
         filteredTargetTicks = currentPositionTicks;
         filterInitialized = true;
         limelight.getClosest();
-        if(limelight.bestId == null){
+        if(!limelight.tagVisible()){
             turret.setPower(0);
             return;
         }
-        if(Math.abs(limelight.bestTx)<1.5){
+        if(Math.abs(limelight.getTx())<1.5){
             turret.setPower(0);
             return;
         }

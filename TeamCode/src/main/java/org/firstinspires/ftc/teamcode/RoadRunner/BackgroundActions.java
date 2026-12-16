@@ -38,7 +38,7 @@ public class BackgroundActions {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
                 turret.update(localizer.angleToGoal());
-                if(limelight.getTag()!=null){
+                if(limelight.tagVisible()){
                     turret.limelightTracking();;
                 }
                 return true;
@@ -64,7 +64,7 @@ public class BackgroundActions {
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
                 localizer.updateBotPosition();
                 turret.update(localizer.angleToGoal());
-                if(limelight.getTag() != null){
+                if(limelight.tagVisible()){
                     turret.limelightTracking();
                 }
                 return true;
@@ -92,7 +92,7 @@ public class BackgroundActions {
                 shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
 //                localizer.updateBotPosition();
                 limelight.getClosest();
-                if (limelight.getTag() != null) {
+                if (limelight.tagVisible()) {
                     turret.limelightTracking();
                 }
                 else {
@@ -109,7 +109,7 @@ public class BackgroundActions {
         return  new Action() {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                return (limelight.getTag() == null);
+                return (limelight.tagVisible());
             }
         };
     }
@@ -119,7 +119,7 @@ public class BackgroundActions {
         return new Action() {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                return (limelight.getTag() != null);
+                return (limelight.tagVisible());
             }
         };
      }
