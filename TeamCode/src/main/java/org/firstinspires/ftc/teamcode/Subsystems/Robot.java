@@ -30,6 +30,7 @@ public class Robot {
     private boolean turretLockEnabled = false;
     private boolean manualTurret = false;
     private double holdFlowerPose = .8;
+    private int pipelineColor = 0;
 
     public Robot(Telemetry telemetry, HardwareMap hardwareMap, RobotLocalizer.allianceColor allianceColor, Pose2d startPose, Gamepad gamepad1, Gamepad gamepad2){
         drive = new Drivetrain(hardwareMap);
@@ -46,6 +47,10 @@ public class Robot {
 
         this.gamepad1 = gamepad1;
         this.gamepad2 = gamepad2;
+
+        if(allianceColor == RobotLocalizer.allianceColor.RED){
+            pipelineColor = 2;
+        }
 
         limelight.switchPipeline(allianceColor == RobotLocalizer.allianceColor.BLUE ? 0: 1);
         this.telemetry = telemetry;
@@ -142,6 +147,15 @@ public class Robot {
             shooter.setShooterPower(distanceToGoal, -50);
         }
         shooter.setShooterPower(distanceToGoal);
+
+        if(currentBotPose != null) {
+            //1 scoring 2 raudience
+            if (currentBotPose.position.x < 0) {
+                limelight.switchPipeline(pipelineColor);
+            } else {
+                limelight.switchPipeline(1 + pipelineColor);
+            }
+        }
 
         // gamepad 2 stuff
         if (gamepad2.yWasPressed()) {
