@@ -36,7 +36,7 @@ public class Robot {
         intake = new Intake(hardwareMap);
         outtake = new Shooter(hardwareMap);
         limelight = new Limelight(hardwareMap);
-        turret = new Turret(hardwareMap, limelight);
+        turret = new Turret(hardwareMap);
         shooter = new Shooter(hardwareMap);
         flowerIntake = new FlowerIntake(hardwareMap);
         stopper = new Stopper(hardwareMap);
