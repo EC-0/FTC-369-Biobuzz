@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.RoadRunner.SimpleAutos.Experimental;
 
+import android.app.Notification;
+
 import androidx.annotation.NonNull;
 
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
@@ -10,6 +12,7 @@ import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -17,6 +20,7 @@ import org.firstinspires.ftc.teamcode.MecanumDrive;
 import org.firstinspires.ftc.teamcode.RoadRunner.SimpleAutos.FunFunPitsOfHappiness.BackgroundActions;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
+import org.firstinspires.ftc.teamcode.Subsystems.PIDF_Controller;
 import org.firstinspires.ftc.teamcode.Subsystems.RobotLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
@@ -131,18 +135,18 @@ public class BlueDownerWasabi extends LinearOpMode {
         intake.intakePower(0.9);
 
         Actions.runBlocking(new RaceAction(
-                new SequentialAction(
-                        new RaceAction(
-                                ba.combinedActions(1560),
-                                new Action() {
-                                    @Override
-                                    public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                        shooter.setPIDTarget(1560);
-                                        shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
-                                        return true;
-                                    }
-                                },
-                                new SleepAction(5)
+                        new SequentialAction(
+                                new RaceAction(
+                                        ba.combinedActions(1560),
+                                        new Action() {
+                                            @Override
+                                            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                                shooter.setPIDTarget(1560);
+                                                shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
+                                                return true;
+                                            }
+                                        },
+                                        new SleepAction(5)
 //                                new Action() {
 //                                    @Override
 //                                    public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -151,35 +155,35 @@ public class BlueDownerWasabi extends LinearOpMode {
 //                                        return true;
 //                                    }
 //                                }
-                        ),
+                                ),
 
 
-                        new RaceAction(
-                                ba.combinedActions(1520),
-                                ba.stopperAction(0.1),
-                                new SleepAction(shootTime)
+                                new RaceAction(
+                                        ba.combinedActions(1520),
+                                        ba.stopperAction(0.1),
+                                        new SleepAction(shootTime)
+                                ),
+                                goUnderHive,
+                                new Action() {
+                                    @Override
+                                    public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                        turret.update(-2);
+                                        localizer.updateBotPosition();
+                                        PoseStorage.savedPose = localizer.getBotPose();
+                                        return false;
+                                    }
+                                }
+
+
                         ),
-                        goUnderHive,
                         new Action() {
                             @Override
                             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                turret.update(-2);
                                 localizer.updateBotPosition();
                                 PoseStorage.savedPose = localizer.getBotPose();
-                                return false;
+                                return true;
                             }
                         }
-
-
-                ),
-                    new Action() {
-                        @Override
-                        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                            localizer.updateBotPosition();
-                            PoseStorage.savedPose = localizer.getBotPose();
-                            return true;
-                        }
-                    }
                 )
         );
         Actions.runBlocking(new RaceAction(

@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.RoadRunner.SimpleAutos.FunFunPitsOfHappiness;
 
+import android.app.slice.SliceMetrics;
+
 import androidx.annotation.NonNull;
 
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
@@ -113,17 +115,17 @@ public class BackgroundActions {
     }
 
     // only returns and ends the action when it doesn't spot a tag
-     public Action dontGetTag() {
+    public Action dontGetTag() {
         return new Action() {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
                 return (limelight.tagVisible());
             }
         };
-     }
+    }
 
-     // just sets the stopper
-     public Action stopperAction(double power) {
+    // just sets the stopper
+    public Action stopperAction(double power) {
         return new Action() {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -131,6 +133,6 @@ public class BackgroundActions {
                 return true;
             }
         };
-     }
+    }
 
 }

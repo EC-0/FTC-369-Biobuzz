@@ -126,7 +126,7 @@ public class RedAutoUp extends LinearOpMode {
             ));
 
             limelight.getClosest();
-            if (limelight.getTag() != null) {
+            if (limelight.tagVisible()) {
                 Actions.runBlocking(new RaceAction(
                         new SequentialAction(
                                 ea.shoot(),
@@ -148,7 +148,7 @@ public class RedAutoUp extends LinearOpMode {
                             ea.saveYourPose()
                     ));
                     limelight.getClosest();
-                    if (limelight.getTag() != null) {
+                    if (limelight.tagVisible()) {
 
                         Actions.runBlocking(
                                 new SequentialAction(
