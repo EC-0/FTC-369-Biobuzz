@@ -9,6 +9,7 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
 
 import java.util.Objects;
@@ -76,5 +77,52 @@ public final class PinpointLocalizer implements Localizer {
             return new PoseVelocity2d(robotVelocity, driver.getHeadingVelocity(UnnormalizedAngleUnit.RADIANS));
         }
         return new PoseVelocity2d(new Vector2d(0, 0), 0);
+    }
+    public double getX() {
+        return driver.getPosition().getX(DistanceUnit.INCH);
+    }
+
+    public double getY() {
+        return driver.getPosition().getY(DistanceUnit.INCH);
+    }
+    /*
+    100 is the reference velocity (the assumed speed the ball is traveling towards the target, measured in inches per second.
+    We would need to find the rpm and convert it into inches, for the vector calculations
+    1.1 is the multiplier applied to the robots velocity, for example if the robot is moving at a speed of 10inch/sec in the x direction
+    1.1 * 10 = 11, the calculation substracts that 11 from the robots direction calculation to compensate for the robots movement
+
+    Remember the 100 represents the ball speed in inches per second in the air
+    We can estimate it by measuirng how long the ball takes to travel a known distance
+    Ball speed = Distance/Time
+
+    For examplem if the ball travels 120 inches in 1.2 seconds : 120/1.2 = 100in/s. That gives us the initial value for the code.
+
+    Tuning 1.1 :
+    This is the multipler applied to the robot velocity, we can tune it experimentally. We can start with 1.1, shoot while the robot is stationary to establish a baseline.
+    Shoot while moving at a consistent speed. Observe whether the shots consistently land ahead of or behind the target. Adjust the multipler speed accordingly.
+
+    Robot moving to the right : Increasing 1.1 makes the calculated aim compensate farther to the left.
+    Robot moving left : Increasing 1.1 makes th calcualed aim compensate farhter to the right
+    Decreasing 1.1 does the opposite it reduces the compensation
+
+    If the compensation is consistently too strong decrease 1.1, if the compensation is consistently too weak increase 1.1
+    */
+    public double getAngleToRadians(double targetX, double targetY) {
+        double dx = targetX - getX();
+        double dy = targetY - getY();
+        double distance = Math.hypot(dx, dy);
+        if (distance < 0.0001) {
+            return 0;
+        }
+        double ux = dx / distance;
+        double uy = dy / distance;
+        return Math.atan2(uy * 100 - 1.1 * getVelocityY(), ux * 100 - 1.1 * getVelocityX());
+    }
+
+    public double getVelocityX(){
+        return driver.getVelX(DistanceUnit.INCH);
+    }
+    public double getVelocityY(){
+        return driver.getVelY(DistanceUnit.INCH);
     }
 }
