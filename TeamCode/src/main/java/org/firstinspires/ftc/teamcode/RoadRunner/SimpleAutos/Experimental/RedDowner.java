@@ -136,7 +136,7 @@ public class RedDowner extends LinearOpMode {
                                 // refreshes the limelight
                                 limelight.getClosest();
 
-                                telemetry.addData("currentagsisee", limelight.getTag());
+                                telemetry.addData("currentagsisee", limelight.tagVisible());
                                 telemetry.update();
                                 return false;
                             }
@@ -153,7 +153,7 @@ public class RedDowner extends LinearOpMode {
         ));
 
         // checks if the hive is tipped or not
-        if (limelight.getTag() != null) {
+        if (limelight.tagVisible()) {
 
             Actions.runBlocking(new RaceAction(
                     new SequentialAction(
@@ -166,7 +166,7 @@ public class RedDowner extends LinearOpMode {
                                     return false;
                                 }
                             },
-                            new SleepAction(2.0),
+                            new SleepAction(1.0),
                             new Action() {
                                 @Override
                                 public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -230,7 +230,7 @@ public class RedDowner extends LinearOpMode {
                                     return false;
                                 }
                             },
-                            new SleepAction(1.5),
+                            new SleepAction(1.0),
                             new Action() {
                                 @Override
                                 public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -250,7 +250,7 @@ public class RedDowner extends LinearOpMode {
             ));
 
             // checks if the hive is tipped or not
-            if (limelight.getTag() != null) {
+            if (limelight.tagVisible()) {
 
                 Actions.runBlocking(new RaceAction(
                         new SequentialAction(
@@ -264,7 +264,7 @@ public class RedDowner extends LinearOpMode {
                                         return false;
                                     }
                                 },
-                                new SleepAction(2.0),
+                                new SleepAction(1.0),
                                 new Action() {
                                     @Override
                                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {

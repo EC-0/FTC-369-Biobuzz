@@ -17,7 +17,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.PIDF_Controller;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 
 @Config
-@TeleOp(name = "TestTurretPID") @Disabled
+@TeleOp(name = "TestTurretPID")
 public class TestTurretPIDTeleop extends OpMode {
 
     public static double kp = 0.0;

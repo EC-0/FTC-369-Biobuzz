@@ -98,7 +98,7 @@ public class RedUpper extends LinearOpMode {
         );
 
         RaceAction getReady = new RaceAction(
-                new SleepAction(3.0),
+                new SleepAction(2.0),
                 ba.update(),
                 ba.setTurretPower()
         );
@@ -151,7 +151,7 @@ public class RedUpper extends LinearOpMode {
                                 return false;
                             }
                         },
-                        new SleepAction(2.0),
+                        new SleepAction(1.0),
                         new Action() {
                             @Override
                             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -195,7 +195,7 @@ public class RedUpper extends LinearOpMode {
                                 // just updates the limelight again
                                 limelight.getClosest();
 
-                                telemetry.addData("currentagsisee", limelight.getTag());
+                                telemetry.addData("currentagsisee", limelight.tagVisible());
                                 telemetry.update();
                                 return false;
                             }
@@ -211,7 +211,7 @@ public class RedUpper extends LinearOpMode {
                 }
         ));
 
-        if (limelight.getTag() != null) {
+        if (limelight.tagVisible()) {
 
             Actions.runBlocking(new RaceAction(
                     new SequentialAction(
@@ -226,7 +226,7 @@ public class RedUpper extends LinearOpMode {
                                 }
                             },
                             new RaceAction(
-                                    new SleepAction(2.0),
+                                    new SleepAction(1.0),
                                     new Action() {
                                         @Override
                                         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -304,7 +304,7 @@ public class RedUpper extends LinearOpMode {
                     }
             ));
 
-            if (limelight.getTag() != null) {
+            if (limelight.tagVisible()) {
 
                 // refreshes the aim and flywheel power
                 Actions.runBlocking(new RaceAction(
@@ -318,7 +318,7 @@ public class RedUpper extends LinearOpMode {
                                         return false;
                                     }
                                 },
-                                new SleepAction(2.0),
+                                new SleepAction(1.0),
                                 new Action() {
                                     @Override
                                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {

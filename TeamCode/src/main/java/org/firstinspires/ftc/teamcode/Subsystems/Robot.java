@@ -22,39 +22,45 @@ public class Robot {
     RobotLocalizer.allianceColor allianceColor;
     Telemetry telemetry;
     FtcDashboard dash;
-
     Gamepad gamepad1;
     Gamepad gamepad2;
+
     private ElapsedTime tagLostTimer = new ElapsedTime();
     private boolean usingLimelight = false;
     private boolean turretLockEnabled = false;
     private boolean manualTurret = false;
-    private double holdFlowerPose = .7;
+    private double holdFlowerPose = .8;
+    private int pipelineColor = 0;
 
-    public Robot(Telemetry telemetry, HardwareMap hardwareMap, RobotLocalizer.allianceColor allianceColor, Pose2d startPose, Gamepad gamepad1, Gamepad gamepad2){
+    public Robot(Telemetry telemetry, HardwareMap hardwareMap, RobotLocalizer.allianceColor allianceColor, Pose2d startPose, Gamepad gamepad1, Gamepad gamepad2) {
         drive = new Drivetrain(hardwareMap);
         intake = new Intake(hardwareMap);
         outtake = new Shooter(hardwareMap);
+        limelight = new Limelight(hardwareMap);
         turret = new Turret(hardwareMap);
         shooter = new Shooter(hardwareMap);
         flowerIntake = new FlowerIntake(hardwareMap);
-        limelight = new Limelight(hardwareMap);
         stopper = new Stopper(hardwareMap);
+
         this.allianceColor = allianceColor;
         dash = FtcDashboard.getInstance();
         localizer = new RobotLocalizer(hardwareMap, startPose, allianceColor);
-
         this.gamepad1 = gamepad1;
         this.gamepad2 = gamepad2;
+
+        if(allianceColor == RobotLocalizer.allianceColor.RED){
+            pipelineColor = 2;
+        }
 
         limelight.switchPipeline(allianceColor == RobotLocalizer.allianceColor.BLUE ? 0: 1);
         this.telemetry = telemetry;
     }
     public void start(){
-        holdFlowerPose = .7;
+        holdFlowerPose = .8;
         flowerIntake.setFlowerIntake(holdFlowerPose);
     }
-    public void update(){
+
+    public void update() {
         TelemetryPacket packet = new TelemetryPacket();
 
         localizer.updateBotPosition();
@@ -65,52 +71,63 @@ public class Robot {
 
         drive.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.left_trigger,
                 gamepad1.right_trigger);
+
+
+        // Check if the robot is moving (with a 0.05 deadband to ignore controller drift)
+        boolean isMoving = Math.abs(gamepad1.left_stick_y) > 0.05 ||
+                Math.abs(gamepad1.left_stick_x) > 0.05 ||
+                gamepad1.left_trigger > 0.05 ||
+                gamepad1.right_trigger > 0.05;
+
         if (turretLockEnabled && !manualTurret) {
-            if (limelight.getTag() != null) {
+            if (limelight.tagVisible()) {
                 tagLostTimer.reset();
                 usingLimelight = true;
             } else if (tagLostTimer.seconds() > 0.25) {
                 usingLimelight = false;
             }
-
-            if (usingLimelight) {
+            if(!isMoving && usingLimelight) {
                 double tx = limelight.getTx();
                 turret.limelightTracking();
                 telemetry.addData("Turret locked", "Limelight Active");
             } else if (currentBotPose != null) {
                 turret.update(localizer.angleToGoal());
-
-                telemetry.addData("Turret Lock", "ODOMETRY ACTIVE");
+                telemetry.addData("Turret Lock", "ODOMETRY ACTIVE (Moving)");
                 telemetry.addData("Hive Target X", localizer.GOAL_X);
                 telemetry.addData("Hive Target Y", localizer.GOAL_Y);
                 localizer.printTelem(telemetry);
+            } else {
+                turret.setPowerRaw(0);
+                telemetry.addData("Turret Lock", "WAITING FOR MOVEMENT");
             }
         } else {
-            usingLimelight = false;
             telemetry.addData("Turret Lock", "DISABLED");
-            turret.setPowerRaw(0);
+            if (!manualTurret) {
+                turret.setPowerRaw(0);
+            }
         }
-        if(gamepad2.left_trigger > 0.1){
-            turret.setPowerRaw(.5*-gamepad2.left_trigger);
+
+        if (gamepad2.left_trigger > 0.1) {
+            turret.setPowerRaw(.5 * -gamepad2.left_trigger);
             manualTurret = true;
-        }
-        else{
+        } else {
             manualTurret = false;
         }
 
-        if(gamepad2.rightStickButtonWasPressed()){
+        if (gamepad2.rightStickButtonWasPressed()) {
             turret.resetEncoder();
         }
-
         if (gamepad2.leftBumperWasPressed()) {
             shooter.setShooterMode();
         }
         if (gamepad2.rightBumperWasPressed()) {
             turretLockEnabled = !turretLockEnabled;
         }
+
         if (gamepad1.x) {
             drive.resetHeading();
         }
+
         if (gamepad1.a) {
             intake.intakePower(0.9);
             stopper.setStopper(.1);
@@ -126,13 +143,12 @@ public class Robot {
 
         //Flower Intake find pos value if .1 or .9
         if(gamepad1.leftBumperWasPressed()) {
-            if (holdFlowerPose == .7) {
-                holdFlowerPose = .2;
+            if (holdFlowerPose == .8) {
+                holdFlowerPose = 0.05;
             } else {
-                holdFlowerPose = .7;
+                holdFlowerPose = .8;
             }
         }
-
         flowerIntake.setFlowerIntake(holdFlowerPose);
 
         if (gamepad2.bWasPressed()) {
@@ -143,6 +159,15 @@ public class Robot {
         }
         shooter.setShooterPower(distanceToGoal);
 
+        if(currentBotPose != null) {
+            //1 scoring 2 raudience
+            if (currentBotPose.position.x < 0) {
+                limelight.switchPipeline(pipelineColor);
+            } else {
+                limelight.switchPipeline(1 + pipelineColor);
+            }
+        }
+
         // gamepad 2 stuff
         if (gamepad2.yWasPressed()) {
             turret.setPowerRaw(0);
@@ -150,11 +175,17 @@ public class Robot {
         if (gamepad2.backWasPressed()) {
             currentBotPose = new Pose2d(68, -68, 90);
         }
-        if(gamepad2.dpadUpWasPressed()){
+        if (gamepad2.dpadUpWasPressed()) {
             shooter.setVerticalTranslation(20);
         }
-        if(gamepad2.dpadDownWasPressed()){
+        if (gamepad2.dpadDownWasPressed()) {
             shooter.setVerticalTranslation(-20);
+        }
+        if (gamepad2.dpadLeftWasPressed()) {
+            localizer.goalXInc(-2);
+        }
+        if (gamepad2.dpadRightWasPressed()) {
+            localizer.goalXInc(2);
         }
 
         telemetry.addData("flyPower", shooter.getFlyPower());
@@ -163,16 +194,12 @@ public class Robot {
             telemetry.addData("Robot Y", currentBotPose.position.y);
             telemetry.addData("Robot Heading", Math.toDegrees(currentBotPose.heading.log()));
         }
-
         packet.put("Turret Actual Velocity", shooter.getShooterVelocity());
-        packet.put("Turret Desired Power", 3.36048 * distanceToGoal +1300.87065);
-
+        packet.put("Turret Desired Power", 3.36048 * distanceToGoal + 1300.87065);
         telemetry.addData("distance from goal", distanceToGoal);
-        telemetry.addData("Distance from April Tag", limelight.getDistance());
-        telemetry.addData("LIMELIGHT", limelight.getTag());
+        telemetry.addData("LIMELIGHT", limelight.tagVisible());
 //        telemetry.addData("Shooter Mode", turret.getShooterMode());
         dash.sendTelemetryPacket(packet);
         telemetry.update();
-
     }
 }

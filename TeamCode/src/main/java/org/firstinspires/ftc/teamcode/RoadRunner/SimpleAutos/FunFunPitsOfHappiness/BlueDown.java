@@ -125,11 +125,11 @@ public class BlueDown extends LinearOpMode {
         // refreshes the limelight
         limelight.getClosest();
 
-        telemetry.addData("currentagsisee", limelight.getTag());
+        telemetry.addData("currentagsisee", limelight.tagVisible());
         telemetry.update();
 
         // checks if the hive is tipped or not
-        if (limelight.getTag() != null) {
+        if (limelight.tagVisible()) {
 
             // refreshes aim and flywheel power
             Actions.runBlocking(refresh);
@@ -172,7 +172,7 @@ public class BlueDown extends LinearOpMode {
             limelight.getClosest();
 
             // checks if the hive is tipped or not
-            if (limelight.getTag() != null) {
+            if (limelight.tagVisible()) {
 
                 // updates flywheel power and aim
                 Actions.runBlocking(refresh);

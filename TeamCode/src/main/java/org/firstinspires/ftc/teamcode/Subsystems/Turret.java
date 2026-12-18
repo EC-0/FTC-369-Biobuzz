@@ -18,20 +18,16 @@ public class Turret {
     private final double maxSafeTicks = 1530;
     private final double minSafeTicks = 15.0;
     private final double ticksPerDegree = totalTurnTicks / totalDegrees;
-
     private double currentPositionTicks;
     private double currentPositionDegrees;
     private double targetPositionTurretTicks;
     private double targetPositionTurretDegrees;
-
     private final double minDegrees = 15.0;
     private final double safeMinDegrees = 20.0;
     private final double safeMaxDegrees = 340.0;
-
     private double targetVelTicksPerSec = 0.0;
     private double lastTargetTicks = 0.0;
     private long lastTargetTimeNanos = 0;
-
     private double filteredTargetTicks = 0.0;
     private boolean filterInitialized = false;
 
@@ -98,11 +94,11 @@ public class Turret {
         filteredTargetTicks = currentPositionTicks;
         filterInitialized = true;
         limelight.getClosest();
-        if(limelight.bestId == null){
+        if(!limelight.tagVisible()){
             turret.setPower(0);
             return;
         }
-        if(Math.abs(limelight.bestTx)<1.5){
+        if(Math.abs(limelight.getTx())<1.5){
             turret.setPower(0);
             return;
         }
