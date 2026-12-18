@@ -27,6 +27,8 @@ public class Robot {
     Gamepad gamepad2;
     private ElapsedTime tagLostTimer = new ElapsedTime();
     private boolean usingLimelight = false;
+
+    private int pipeLineColor = 0;
     private boolean turretLockEnabled = false;
     private boolean manualTurret = false;
     private double holdFlowerPose = .7;
@@ -46,6 +48,10 @@ public class Robot {
 
         this.gamepad1 = gamepad1;
         this.gamepad2 = gamepad2;
+
+        if(allianceColor == RobotLocalizer.allianceColor.RED){
+            pipeLineColor = 2;
+        }
 
         limelight.switchPipeline(allianceColor == RobotLocalizer.allianceColor.BLUE ? 0: 1);
         this.telemetry = telemetry;
@@ -142,6 +148,15 @@ public class Robot {
             shooter.setShooterPower(distanceToGoal, -50);
         }
         shooter.setShooterPower(distanceToGoal);
+
+        if(currentBotPose != null){
+            if(currentBotPose.position.x < 0){
+                limelight.switchPipeline(pipeLineColor);
+            }
+            else{
+                limelight.switchPipeline(1 + pipeLineColor);
+            }
+        }
 
         // gamepad 2 stuff
         if (gamepad2.yWasPressed()) {
