@@ -12,6 +12,7 @@ import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -27,7 +28,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 import org.firstinspires.ftc.teamcode.RoadRunner.PoseStorage;
 import org.firstinspires.ftc.teamcode.Subsystems.FlowerIntake;
 
-@Autonomous (name = "BlueUp w/ Pose Tracking")
+@Autonomous (name = "BlueUp w/ Pose Tracking") @Disabled
 public class BlueUpper extends LinearOpMode {
     double shootTime = 3, tipTime = 3.5, lenience = 50, targetVelocity = 1650;
     FlowerIntake flowerIntake;

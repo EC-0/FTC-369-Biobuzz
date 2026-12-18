@@ -14,6 +14,7 @@ import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.MecanumDrive;
@@ -27,7 +28,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 import org.firstinspires.ftc.teamcode.RoadRunner.PoseStorage;
 
-@Autonomous (name = "BlueDown WASABI")
+@Autonomous (name = "BlueDown WASABI") @Disabled
 public class BlueDownerWasabi extends LinearOpMode {
 
     double shootTime = 3, tipTime = 3.5, lenience = 50, targetVelocity;

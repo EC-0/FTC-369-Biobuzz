@@ -47,7 +47,7 @@ public class ExtraActions {
                         intake.intakePower(0.85);
                         stopper.setStopper(0.1);
                         limelight.getClosest();
-                        if (limelight.getTag() != null) {
+                        if (limelight.tagVisible()) {
                             turret.limelightTracking();
                         }
                         else {
@@ -61,14 +61,14 @@ public class ExtraActions {
         );
     }
 
-    public Action primer() {
+    public Action maintainShooting() {
         return new Action() {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
 
                     intake.intakePower(0.85);
                     limelight.getClosest();
-                    if (limelight.getTag() != null) {
+                    if (limelight.tagVisible()) {
                         turret.limelightTracking();
                     }
                     else {
