@@ -66,7 +66,7 @@ public class Robot {
         drive.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.left_trigger,
                 gamepad1.right_trigger);
         if (turretLockEnabled && !manualTurret) {
-            if (limelight.getTag() != null) {
+            if (limelight.tagVisible()) {
                 tagLostTimer.reset();
                 usingLimelight = true;
             } else if (tagLostTimer.seconds() > 0.25) {
@@ -78,7 +78,7 @@ public class Robot {
                 turret.limelightTracking();
                 telemetry.addData("Turret locked", "Limelight Active");
             } else if (currentBotPose != null) {
-                turret.update(localizer.angleToGoalWithVelocity());
+                turret.update(localizer.angleToGoal());
 
                 telemetry.addData("Turret Lock", "ODOMETRY ACTIVE");
                 telemetry.addData("Hive Target X", localizer.GOAL_X);
@@ -175,36 +175,9 @@ public class Robot {
         packet.put("Turret Desired Power", 3.36048 * distanceToGoal +1300.87065);
 
         telemetry.addData("distance from goal", distanceToGoal);
-        telemetry.addData("Distance from April Tag", limelight.getDistance());
-        telemetry.addData("LIMELIGHT", limelight.getTag());
 //        telemetry.addData("Shooter Mode", turret.getShooterMode());
         dash.sendTelemetryPacket(packet);
         telemetry.update();
+
     }
-
-    public double getTurretTargetAngle() {
-        return turret.getTargetAngle();
-    }
-
-    public double getVelocityX() {
-        return localizer.getVelocityX();
-    }
-
-    public double getVelocityY() {
-        return localizer.getVelocityY();
-    }
-
-    public double getX() {
-        return localizer.getBotPose().position.x;
-    }
-
-    public double getY() {
-        return localizer.getBotPose().position.y;
-    }
-
-    public double getHeadingRadians() {
-        return localizer.getBotPose().heading.toDouble();
-    }
-
-
 }

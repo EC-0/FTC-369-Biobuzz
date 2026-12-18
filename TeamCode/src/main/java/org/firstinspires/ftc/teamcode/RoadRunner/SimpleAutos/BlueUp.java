@@ -174,11 +174,11 @@ public class BlueUp extends LinearOpMode {
         // just updates the limelight again
         limelight.getClosest();
 
-        telemetry.addData("currentagsisee", limelight.getTag());
+        telemetry.addData("currentagsisee", limelight.tagVisible());
         telemetry.update();
 
         // detects if the hive is still up
-        if (limelight.getTag() != null) {
+        if (limelight.tagVisible()) {
 
             // just refreshes the aim and flywheel power
             Actions.runBlocking(refresh);
@@ -215,7 +215,7 @@ public class BlueUp extends LinearOpMode {
             limelight.getClosest();
 
             // checks if hive is up or down
-            if (limelight.getTag() != null) {
+            if (limelight.tagVisible()) {
 
                 // refreshes the aim and flywheel power
                 Actions.runBlocking(refresh);

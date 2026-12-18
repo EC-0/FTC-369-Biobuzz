@@ -139,7 +139,7 @@ public class BlueDowner extends LinearOpMode {
                                 // refreshes the limelight
                                 limelight.getClosest();
 
-                                telemetry.addData("currentagsisee", limelight.getTag());
+                                telemetry.addData("currentagsisee", limelight.tagVisible());
                                 telemetry.update();
                                 return false;
                             }
@@ -156,7 +156,7 @@ public class BlueDowner extends LinearOpMode {
         ));
 
         // checks if the hive is tipped or not
-        if (limelight.getTag() != null) {
+        if (limelight.tagVisible()) {
 
             Actions.runBlocking(new RaceAction(
                     new SequentialAction(
@@ -253,7 +253,7 @@ public class BlueDowner extends LinearOpMode {
             ));
 
             // checks if the hive is tipped or not
-            if (limelight.getTag() != null) {
+            if (limelight.tagVisible()) {
 
                 Actions.runBlocking(new RaceAction(
                         new SequentialAction(
