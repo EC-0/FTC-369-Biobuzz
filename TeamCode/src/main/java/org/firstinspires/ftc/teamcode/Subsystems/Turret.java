@@ -204,6 +204,10 @@ public class Turret {
         telemetry.addData("Target Velocity Ticks/Sec", targetVelTicksPerSec);
     }
 
+    public double getTargetAngle() {
+        return targetPositionTurretDegrees;
+    }
+
     public int getCurrentPosition() {
         return turret.getCurrentPosition();
     }
