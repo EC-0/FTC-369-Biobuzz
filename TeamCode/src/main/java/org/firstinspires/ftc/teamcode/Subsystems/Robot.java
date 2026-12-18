@@ -78,7 +78,7 @@ public class Robot {
                 turret.limelightTracking();
                 telemetry.addData("Turret locked", "Limelight Active");
             } else if (currentBotPose != null) {
-                turret.update(localizer.angleToGoal());
+                turret.update(localizer.angleToGoalWithVelocity());
 
                 telemetry.addData("Turret Lock", "ODOMETRY ACTIVE");
                 telemetry.addData("Hive Target X", localizer.GOAL_X);
