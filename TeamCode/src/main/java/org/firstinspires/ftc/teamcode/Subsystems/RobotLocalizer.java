@@ -79,9 +79,11 @@ public class RobotLocalizer {
         Pose2d currentPose = getBotPose();
         goalTarget();
         PinpointLocalizer pinpoint = (PinpointLocalizer) drive.localizer;
-        targetFieldAngle = pinpoint.getAngleToRadians(GOAL_X, GOAL_Y);
+        targetFieldAngle = pinpoint.getAngleToRadians(GOAL_X, GOAL_Y, currentPose);
         targetRelativeAngle = AngleUnit.normalizeRadians(targetFieldAngle - currentPose.heading.log());
-        return -Math.toDegrees(targetRelativeAngle);
+        return Math.toDegrees(targetRelativeAngle);
     }
+
+
 
 }

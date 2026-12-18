@@ -107,17 +107,25 @@ public final class PinpointLocalizer implements Localizer {
 
     If the compensation is consistently too strong decrease 1.1, if the compensation is consistently too weak increase 1.1
     */
-    public double getAngleToRadians(double targetX, double targetY) {
-        double dx = targetX - getX();
-        double dy = targetY - getY();
+    public double getAngleToRadians(double targetX, double targetY, Pose2d currentPose) {
+        double dx = targetX - currentPose.position.x;
+        double dy = targetY - currentPose.position.y;
         double distance = Math.hypot(dx, dy);
         if (distance < 0.0001) {
             return 0;
         }
+        double vxRobot = getVelocityX();
+        double vyRobot = getVelocityY();
+        double heading = currentPose.heading.log();
+        double vxField = vxRobot * Math.cos(heading) - vyRobot * Math.sin(heading);
+        double vyField = vxRobot * Math.sin(heading) + vyRobot * Math.cos(heading);
+
         double ux = dx / distance;
         double uy = dy / distance;
-        return Math.atan2(uy * 71.43 - 1.1 * getVelocityY(), ux * 71.43 - 1.1 * getVelocityX());
+        return Math.atan2(uy * 71.43 - 1.1 * vyField, ux * 71.43 - 1.1 * vxField);
     }
+
+
 
     public double getVelocityX(){
         return driver.getVelX(DistanceUnit.INCH);
