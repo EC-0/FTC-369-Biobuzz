@@ -199,6 +199,10 @@ public class Turret {
         return turret.getCurrentPosition();
     }
 
+    public double getTargetAngle() {
+        return targetPositionTurretDegrees;
+    }
+
     public void addTelemetry(Telemetry telemetry) {
         telemetry.addData("Turret Current Ticks", currentPositionTicks);
         telemetry.addData("Turret Current Degrees", currentPositionDegrees);

@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.MecanumDrive;
+import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 
 public class RobotLocalizer {
     MecanumDrive drive;
@@ -65,4 +66,22 @@ public class RobotLocalizer {
     public void setBotPosition(Pose2d pose){
         drive.localizer.setPose(pose);
     }
+
+    public double getVelocityX() {
+        return ((PinpointLocalizer) drive.localizer).getVelocityX();
+    }
+
+    public double getVelocityY() {
+        return ((PinpointLocalizer) drive.localizer).getVelocityY();
+    }
+
+    public double angleToGoalWithVelocity() {
+        Pose2d currentPose = getBotPose();
+        goalTarget();
+        PinpointLocalizer pinpoint = (PinpointLocalizer) drive.localizer;
+        targetFieldAngle = pinpoint.getAngleToRadians(GOAL_X, GOAL_Y);
+        targetRelativeAngle = AngleUnit.normalizeRadians(targetFieldAngle - currentPose.heading.log());
+        return Math.toDegrees(targetRelativeAngle);
+    }
+
 }

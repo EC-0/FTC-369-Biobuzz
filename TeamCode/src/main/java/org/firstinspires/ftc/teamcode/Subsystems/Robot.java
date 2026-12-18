@@ -182,4 +182,27 @@ public class Robot {
         telemetry.update();
 
     }
+
+    public double getTurretTargetAngle(){
+        return turret.getTargetAngle();
+    }
+    public double getVelocityX(){
+        return localizer.getVelocityX();
+    }
+
+    public double getVelocityY(){
+        return localizer.getVelocityY();
+    }
+
+    public double getX(){
+        return localizer.getBotPose().position.x;
+    }
+
+    public double getY(){
+        return localizer.getBotPose().position.y;
+    }
+
+    public double getHeadingRadians(){
+        return localizer.getBotPose().heading.toDouble();
+    }
 }
