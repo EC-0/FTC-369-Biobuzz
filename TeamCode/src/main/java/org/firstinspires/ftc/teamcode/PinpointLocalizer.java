@@ -116,7 +116,7 @@ public final class PinpointLocalizer implements Localizer {
         }
         double ux = dx / distance;
         double uy = dy / distance;
-        return Math.atan2(uy * 100 - 1.1 * getVelocityY(), ux * 100 - 1.1 * getVelocityX());
+        return Math.atan2(uy * 71.43 - 1.1 * getVelocityY(), ux * 71.43 - 1.1 * getVelocityX());
     }
 
     public double getVelocityX(){
