@@ -21,7 +21,7 @@ public class SOTM extends OpMode {
     TelemetryPacket packet;
     @Override
     public void init() {
-        robot = new Robot(telemetry, hardwareMap, RobotLocalizer.allianceColor.BLUE, PoseStorage.savedPose, gamepad1, gamepad2);
+        robot = new Robot(telemetry, hardwareMap, RobotLocalizer.allianceColor.RED, PoseStorage.savedPose, gamepad1, gamepad2);
         robot.start();
         dashboard = FtcDashboard.getInstance();
     }
