@@ -8,6 +8,7 @@ import com.acmerobotics.roadrunner.Vector2d;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
 
@@ -118,9 +119,11 @@ public final class PinpointLocalizer implements Localizer {
         double vyField = getVelocityY();
         double ux = dx / distance;
         double uy = dy / distance;
-        double compensatedX = ux * 120 - 1.1 * vxField;
-        double compensatedY = uy * 120 - 1.1 * vyField;
+        double compensatedX = ux * 120 - 0.9 * vxField;
+        double compensatedY = uy * 120 - 0.9 * vyField;
         return Math.atan2(compensatedY, compensatedX);
+
+
     }
 
 
