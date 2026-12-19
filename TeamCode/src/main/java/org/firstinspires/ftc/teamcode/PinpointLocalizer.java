@@ -118,8 +118,8 @@ public final class PinpointLocalizer implements Localizer {
         double vyField = getVelocityY();
         double ux = dx / distance;
         double uy = dy / distance;
-        double compensatedX = ux * 100 - 1.1 * vxField;
-        double compensatedY = uy * 100 - 1.1 * vyField;
+        double compensatedX = ux * 110 - 1.1 * vxField;
+        double compensatedY = uy * 110 - 1.1 * vyField;
         return Math.atan2(compensatedY, compensatedX);
     }
 
