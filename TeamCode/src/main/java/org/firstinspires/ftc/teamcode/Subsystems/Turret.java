@@ -46,7 +46,7 @@ public class Turret {
         turret.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        turretPid = new PIDF_Controller(0.003, 0, 0.0002, 0, 0);
+        turretPid = new PIDF_Controller(0.004, 0, 0.0001, 0, 0);
     }
 
     public void setPowerRaw(double power) {
