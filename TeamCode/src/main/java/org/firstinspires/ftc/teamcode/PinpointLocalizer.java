@@ -108,7 +108,7 @@ public final class PinpointLocalizer implements Localizer {
 
     If the compensation is consistently too strong decrease 1.1, if the compensation is consistently too weak increase 1.1
     */
-    public double getAngleToRadians(double targetX, double targetY, Pose2d currentPose) {
+    public double getAngleToRadians(double targetX, double targetY, Pose2d currentPose, Telemetry telemetry) {
         double dx = targetX - currentPose.position.x;
         double dy = targetY - currentPose.position.y;
         double distance = Math.hypot(dx, dy);
@@ -121,10 +121,16 @@ public final class PinpointLocalizer implements Localizer {
         double uy = dy / distance;
         double compensatedX = ux * 120 - 0.9 * vxField;
         double compensatedY = uy * 120 - 0.9 * vyField;
+        telemetry.addData("Pinpoint VX", vxField);
+        telemetry.addData("Pinpoint VY", vyField);
+        telemetry.addData("Robot Speed", Math.hypot(vxField, vyField));
+        telemetry.addData("Compensated X", compensatedX);
+        telemetry.addData("Compensated Y", compensatedY);
+
         return Math.atan2(compensatedY, compensatedX);
-
-
     }
+
+
 
 
 
