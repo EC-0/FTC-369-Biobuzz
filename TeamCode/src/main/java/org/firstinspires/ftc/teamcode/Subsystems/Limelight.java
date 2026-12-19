@@ -12,6 +12,7 @@ import java.util.Set;
 public class Limelight {
     public Limelight3A limelight;
     double tx = 0.0;
+    double ty = 0.0;
 
     public Limelight(HardwareMap hardwareMap) {
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
@@ -25,12 +26,17 @@ public class Limelight {
         LLResult result = limelight.getLatestResult();
         if (result != null && result.isValid()) {
             tx = result.getTx();
+            ty = result.getTy();
         }
     }
 
     public boolean tagVisible() {
         LLResult result = limelight.getLatestResult();
         return result != null && result.isValid();
+    }
+
+    public double getTy() {
+        return ty;
     }
 
     public double getTx() {

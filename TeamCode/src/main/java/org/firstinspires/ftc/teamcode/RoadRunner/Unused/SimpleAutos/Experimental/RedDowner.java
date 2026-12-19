@@ -1,6 +1,4 @@
-package org.firstinspires.ftc.teamcode.RoadRunner.SimpleAutos.Experimental;
-
-import android.app.Notification;
+package org.firstinspires.ftc.teamcode.RoadRunner.Unused.SimpleAutos.Experimental;
 
 import androidx.annotation.NonNull;
 
@@ -13,21 +11,21 @@ import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.MecanumDrive;
-import org.firstinspires.ftc.teamcode.RoadRunner.BackgroundActions;
+import org.firstinspires.ftc.teamcode.RoadRunner.Unused.BackgroundActions;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
-import org.firstinspires.ftc.teamcode.Subsystems.PIDF_Controller;
 import org.firstinspires.ftc.teamcode.Subsystems.RobotLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 import org.firstinspires.ftc.teamcode.RoadRunner.PoseStorage;
 
-@Autonomous (name = "BlueDown w/ Pose Tracking")
-public class BlueDowner extends LinearOpMode {
+@Autonomous (name = "RedDown w/ Pose Tracking") @Disabled
+public class RedDowner extends LinearOpMode {
 
     double shootTime = 3, tipTime = 3.5, lenience = 50, targetVelocity;
     Shooter shooter;
@@ -39,8 +37,8 @@ public class BlueDowner extends LinearOpMode {
     Intake intake;
     RobotLocalizer localizer;
     BackgroundActions ba;
-    Pose2d initialPose = new Pose2d(62,10, Math.toRadians(90));
-    Pose2d shoot = new Pose2d(-50, 50, Math.toRadians(90));
+    Pose2d initialPose = new Pose2d(-62,-10, Math.toRadians(270));
+    Pose2d shoot = new Pose2d(50, -50, Math.toRadians(270));
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -50,31 +48,31 @@ public class BlueDowner extends LinearOpMode {
         turret = new Turret(hardwareMap);
         stopper = new Stopper(hardwareMap);
         intake = new Intake(hardwareMap);
-        localizer = new RobotLocalizer(hardwareMap ,initialPose, RobotLocalizer.allianceColor.BLUE);
+        localizer = new RobotLocalizer(hardwareMap ,initialPose, RobotLocalizer.allianceColor.RED);
         ba = new BackgroundActions(turret, localizer, limelight, shooter, stopper, drivetrain);
 
-        limelight.switchPipeline(0);
+        limelight.switchPipeline(1);
 
         Action startToPark = drivetrain.actionBuilder(initialPose)
-                .strafeToLinearHeading(new Vector2d(50,10), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(50,56), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-50,-10), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-50,-56), Math.toRadians(90))
                 .build();
 
         Action startToShoot = drivetrain.actionBuilder(initialPose)
-                .strafeToLinearHeading(new Vector2d(50,10), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(50,50), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(-50,50), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(-50,-10), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-50,-50), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(50,-50), Math.toRadians(270))
                 .build();
 
         Action shootToStart = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(50,50), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(50,10), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(62,10), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(-50,-50), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-50,-10), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-62,-10), Math.toRadians(270))
                 .build();
 
         Action shootToPark = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(50,50), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(45,56), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-50,-50), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(-45,-56), Math.toRadians(90))
                 .build();
 
         RaceAction getReady = new RaceAction(

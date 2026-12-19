@@ -1,6 +1,4 @@
-package org.firstinspires.ftc.teamcode.RoadRunner.SimpleAutos.Experimental;
-
-import android.app.Notification;
+package org.firstinspires.ftc.teamcode.RoadRunner.Unused.SimpleAutos.Experimental;
 
 import androidx.annotation.NonNull;
 
@@ -8,27 +6,25 @@ import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.RaceAction;
-import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.MecanumDrive;
-import org.firstinspires.ftc.teamcode.RoadRunner.BackgroundActions;
+import org.firstinspires.ftc.teamcode.RoadRunner.Unused.BackgroundActions;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
-import org.firstinspires.ftc.teamcode.Subsystems.PIDF_Controller;
 import org.firstinspires.ftc.teamcode.Subsystems.RobotLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 import org.firstinspires.ftc.teamcode.RoadRunner.PoseStorage;
 
-@Autonomous (name = "BlueDown WASABI")
-public class BlueDownerWasabi extends LinearOpMode {
+@Autonomous (name = "RedDown w/ Pose Tracking and Park I guess") @Disabled
+public class RedDownPark extends LinearOpMode {
 
     double shootTime = 3, tipTime = 3.5, lenience = 50, targetVelocity;
     Shooter shooter;
@@ -42,7 +38,6 @@ public class BlueDownerWasabi extends LinearOpMode {
     BackgroundActions ba;
     Pose2d initialPose = new Pose2d(-62,-10, Math.toRadians(270));
     Pose2d shoot = new Pose2d(50, -50, Math.toRadians(270));
-    Pose2d underhive = new Pose2d(5,5, Math.toRadians(270));
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -58,8 +53,8 @@ public class BlueDownerWasabi extends LinearOpMode {
         limelight.switchPipeline(1);
 
         Action startToPark = drivetrain.actionBuilder(initialPose)
-                .strafeToLinearHeading(new Vector2d(-50,-10), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(-50,-56), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-50,-10), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-50,-62), Math.toRadians(90))
                 .build();
 
         Action startToShoot = drivetrain.actionBuilder(initialPose)
@@ -75,19 +70,9 @@ public class BlueDownerWasabi extends LinearOpMode {
                 .build();
 
         Action shootToPark = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(-50,-50), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(-45,-56), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-50,-50), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(-45,-62), Math.toRadians(90))
                 .build();
-
-        Action goUnderHive = drivetrain.actionBuilder(initialPose)
-                .strafeToLinearHeading(new Vector2d(5,-10), Math.toRadians(90))
-                .build();
-
-        Action goToPark = drivetrain.actionBuilder(underhive)
-                .strafeToLinearHeading(new Vector2d(-50,-5), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(-50,-56), Math.toRadians(90))
-                .build();
-
 
         RaceAction getReady = new RaceAction(
                 new SleepAction(3.0),
@@ -126,79 +111,22 @@ public class BlueDownerWasabi extends LinearOpMode {
                 new SleepAction(shootTime)
         );
 
-
-
         waitForStart();
 
-        stopper.setStopper(0.8);
-
-        intake.intakePower(0.9);
-
         Actions.runBlocking(new RaceAction(
-                new SequentialAction(
-                        new RaceAction(
-                                ba.combinedActions(1560),
-                                new Action() {
-                                    @Override
-                                    public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                        shooter.setPIDTarget(1560);
-                                        shooter.setVelocity(shooter.shooterPID(shooter.getShooterVelocity()));
-                                        return true;
-                                    }
-                                },
-                                new SleepAction(5)
-//                                new Action() {
-//                                    @Override
-//                                    public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-//                                        localizer.updateBotPosition();
-//                                        PoseStorage.savedPose = localizer.getBotPose();
-//                                        return true;
-//                                    }
-//                                }
-                        ),
-
-
-                        new RaceAction(
-                                ba.combinedActions(1520),
-                                ba.stopperAction(0.1),
-                                new SleepAction(shootTime)
-                        ),
-                        goUnderHive,
-                        new Action() {
-                            @Override
-                            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                                turret.update(-2);
-                                localizer.updateBotPosition();
-                                PoseStorage.savedPose = localizer.getBotPose();
-                                return false;
-                            }
-                        }
-
-
-                ),
-                    new Action() {
-                        @Override
-                        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                            localizer.updateBotPosition();
-                            PoseStorage.savedPose = localizer.getBotPose();
-                            return true;
-                        }
-                    }
-                )
-        );
-        Actions.runBlocking(new RaceAction(
-                new SleepAction(5),
+                startToPark,
+                ba.combinedActions(0),
                 new Action() {
                     @Override
                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                        turret.update(-2);
+                        localizer.updateBotPosition();
+                        PoseStorage.savedPose = localizer.getBotPose();
                         return true;
                     }
                 }
-        ));
+                ));
 
-
-//        turret.update(2);
+        turret.update(2);
         PoseStorage.savedPose = localizer.getBotPose();
     }
 }

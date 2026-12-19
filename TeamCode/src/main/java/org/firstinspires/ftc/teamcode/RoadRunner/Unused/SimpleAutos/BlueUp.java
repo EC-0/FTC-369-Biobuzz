@@ -1,34 +1,26 @@
-package org.firstinspires.ftc.teamcode.RoadRunner.SimpleAutos;
+package org.firstinspires.ftc.teamcode.RoadRunner.Unused.SimpleAutos;
 
-import androidx.annotation.NonNull;
-
-import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.RaceAction;
-import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.MecanumDrive;
-import org.firstinspires.ftc.teamcode.RoadRunner.BackgroundActions;
+import org.firstinspires.ftc.teamcode.RoadRunner.Unused.BackgroundActions;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
-import org.firstinspires.ftc.teamcode.Subsystems.PIDF_Controller;
 import org.firstinspires.ftc.teamcode.Subsystems.RobotLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
-import org.firstinspires.ftc.teamcode.RoadRunner.PoseStorage;
 
-@Autonomous (name = "RedUp") @Disabled
-public class RedUp extends LinearOpMode {
+@Autonomous (name = "BlueUp") @Disabled
+public class BlueUp extends LinearOpMode {
     double shootTime = 3, tipTime = 3.5, lenience = 50, targetVelocity = 1650;
     Limelight limelight;
     MecanumDrive drivetrain;
@@ -51,36 +43,36 @@ public class RedUp extends LinearOpMode {
         stopper = new Stopper(hardwareMap);
         intake = new Intake(hardwareMap);
         localizer = new RobotLocalizer(hardwareMap ,initialPose, RobotLocalizer.allianceColor.RED);
-        ba = new BackgroundActions(turret, localizer, limelight, shooter, stopper, drivetrain);
+        ba = new BackgroundActions(turret, localizer, limelight, shooter, stopper,drivetrain);
 
         limelight.switchPipeline(1);
 
         Action startToGarden = drivetrain.actionBuilder(initialPose)
-                .strafeToLinearHeading(new Vector2d(62, -62), Math.toRadians(280))
+                .strafeToLinearHeading(new Vector2d(-62, 62), Math.toRadians(100))
                 .build();
 
         Action gardenToShoot = drivetrain.actionBuilder(garden)
-                .strafeToLinearHeading(new Vector2d(62, -50), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(-62, -45), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-62, 50), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(62, 45), Math.toRadians(90))
                 .build();
 
         Action shootToGarden = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(62, -50), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(-62, -62), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-62, 50), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(62, 62), Math.toRadians(90))
                 .build();
 
         Action shootToPark = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(-25, -45), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(-25, -62), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(25, 45), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(25, 62), Math.toRadians(90))
                 .build();
 
         Action gardenToPark = drivetrain.actionBuilder(garden)
-                .strafeToLinearHeading(new Vector2d(62, -40), Math.toRadians(270))
-                .strafeToLinearHeading(new Vector2d(-25, -62), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-62, 40), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(25, 62), Math.toRadians(90))
                 .build();
 
         Action gardenToStart = drivetrain.actionBuilder(garden)
-                .strafeToLinearHeading(new Vector2d(62,-12), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(-62,12), Math.toRadians(90))
                 .build();
 
         RaceAction starttogarden = new RaceAction(
