@@ -21,7 +21,7 @@ public class TestTurretTicks extends OpMode {
 
     @Override
     public void loop() {
-        telemetry.addData("turret ticks", turret.getCurrentPosition());
+        telemetry.addData("turret ticks", Math.abs(turret.getCurrentPosition()));
         telemetry.update();
     }
 }

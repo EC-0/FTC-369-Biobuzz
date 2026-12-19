@@ -79,9 +79,7 @@ public class TestTurretPIDTeleop extends OpMode {
         telemetry.addData("kS", kS);
         telemetry.addData("kV", kV);
         telemetry.update();
-//        if(gamepad1.x) {
-            turret.setPIDCoefficients(kp, kI, kd, kS, kV);
-//        }
+        turret.setPIDCoefficients(kp, kI, kd, kS, kV);
     }
     
 }

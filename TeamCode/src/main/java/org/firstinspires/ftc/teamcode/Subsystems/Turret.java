@@ -13,9 +13,9 @@ public class Turret {
     Limelight limelight;
     PIDF_Controller turretPid;
 
-    private final double totalTurnTicks = 791;
+    private final double totalTurnTicks = 791; //New turret total ticks
     private final double totalDegrees = 320.0;
-    private final double maxSafeTicks = 1530;
+    private final double maxSafeTicks = 770; //Changed to 770 with the new turret ticks
     private final double minSafeTicks = 15.0;
     private final double ticksPerDegree = totalTurnTicks / totalDegrees;
     private double currentPositionTicks;
