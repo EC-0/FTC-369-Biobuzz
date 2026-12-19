@@ -114,15 +114,13 @@ public final class PinpointLocalizer implements Localizer {
         if (distance < 0.0001) {
             return 0;
         }
-        double vxRobot = getVelocityX();
-        double vyRobot = getVelocityY();
-        double heading = currentPose.heading.log();
-        double vxField = vxRobot * Math.cos(heading) - vyRobot * Math.sin(heading);
-        double vyField = vxRobot * Math.sin(heading) + vyRobot * Math.cos(heading);
-
+        double vxField = getVelocityX();
+        double vyField = getVelocityY();
         double ux = dx / distance;
         double uy = dy / distance;
-        return Math.atan2(uy * 71.43 - 1.1 * vyField, ux * 71.43 - 1.1 * vxField);
+        double compensatedX = ux * 71.43 - 1.1 * vxField;
+        double compensatedY = uy * 71.43 - 1.1 * vyField;
+        return Math.atan2(compensatedY, compensatedX);
     }
 
 

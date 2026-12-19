@@ -120,9 +120,7 @@ public class Turret {
         currentPositionDegrees = normalize360(minDegrees + currentPositionTicks / ticksPerDegree);
 
         double desiredDegrees = normalize360(360.0 - botErrorDeg);
-        targetPositionTurretDegrees = clamp(desiredDegrees, safeMinDegrees, safeMaxDegrees
-        );
-
+        targetPositionTurretDegrees = clamp(desiredDegrees, safeMinDegrees, safeMaxDegrees);
         targetPositionTurretTicks = (targetPositionTurretDegrees - minDegrees) * ticksPerDegree;
 
         if (!filterInitialized) {
