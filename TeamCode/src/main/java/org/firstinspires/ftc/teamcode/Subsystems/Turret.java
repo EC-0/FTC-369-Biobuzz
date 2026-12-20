@@ -134,7 +134,7 @@ public class Turret {
         turretPid.setTarget(filteredTargetTicks, targetVelTicksPerSec);
         turretPid.setTarget(filteredTargetTicks);
         double outputPower = turretPid.calculate(currentPositionTicks);
-        outputPower = clamp(outputPower, -0.6, 0.6);
+        outputPower = clamp(outputPower, -0.85, 0.85); //Change clamp power from -0.6<x<0.6 to -0.85<x<0.85 so the motor can now use 85% of the power
         if (currentPositionTicks >= maxSafeTicks && outputPower > 0) {
             outputPower = 0;
         }
