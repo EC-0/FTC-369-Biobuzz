@@ -119,8 +119,8 @@ public final class PinpointLocalizer implements Localizer {
         double vyField = getVelocityY();
         double ux = dx / distance;
         double uy = dy / distance;
-        double compensatedX = ux * 120 - 0.9 * vxField;
-        double compensatedY = uy * 120 - 0.9 * vyField;
+        double compensatedX = ux * 243.3 - 0.9 * vxField;
+        double compensatedY = uy * 243.3 - 0.9 * vyField;
         telemetry.addData("Pinpoint VX", vxField);
         telemetry.addData("Pinpoint VY", vyField);
         telemetry.addData("Robot Speed", Math.hypot(vxField, vyField));
