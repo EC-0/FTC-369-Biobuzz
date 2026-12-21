@@ -143,6 +143,11 @@ public class Robot {
             stopper.setStopper(.34);
         }
 
+        if(gamepad1.b){
+            intake.intakePower(0.6);
+            stopper.setStopper(0.34);
+        }
+
         // Flower Intake position
         if (gamepad1.leftBumperWasPressed()) {
             if (holdFlowerPose == .8) {
