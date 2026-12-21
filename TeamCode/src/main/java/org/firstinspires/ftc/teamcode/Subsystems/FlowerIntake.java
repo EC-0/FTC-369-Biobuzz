@@ -12,4 +12,8 @@ public class FlowerIntake {
     public void setFlowerIntake(double position){
         flowerIntake.setPosition(position);
     }
+
+    public double getPosition(){
+        return flowerIntake.getPosition();
+    }
 }
