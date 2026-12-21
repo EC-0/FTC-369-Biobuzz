@@ -130,14 +130,10 @@ public class Robot {
             drive.resetHeading();
         }
 
-        //Do you still want the ability for gamepad2 to be able to intake :/
         if (gamepad1.a) {
             intake.intakePower(0.9);
             stopper.setStopper(.1);
-        } else if (gamepad2.a) {
-            intake.intakePower(0.6);
-            stopper.setStopper(.34);
-        } else if (gamepad2.b) {
+        }else if (gamepad2.b) {
             intake.intakePower(-.8);
         } else {
             intake.intakePower(0.0);
