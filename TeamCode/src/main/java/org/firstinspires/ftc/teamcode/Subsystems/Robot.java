@@ -131,9 +131,6 @@ public class Robot {
         if (gamepad1.a) {
             intake.intakePower(0.9);
             stopper.setStopper(.1);
-        } else if (gamepad2.a) {
-            intake.intakePower(0.6);
-            stopper.setStopper(.34);
         } else if (gamepad2.b) {
             intake.intakePower(-.8);
         } else {
