@@ -26,7 +26,7 @@ public class Robot {
     Gamepad gamepad1;
     Gamepad gamepad2;
 
-    private ElapsedTime tagLostTimer = new ElapsedTime();
+    private final ElapsedTime tagLostTimer = new ElapsedTime();
     private boolean usingLimelight = false;
     private boolean turretLockEnabled = false;
     private boolean manualTurret = false;
