@@ -4,7 +4,6 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.canvas.Canvas;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
-import com.acmerobotics.roadrunner.Pose2d;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -13,15 +12,15 @@ import org.firstinspires.ftc.teamcode.Subsystems.Robot;
 import org.firstinspires.ftc.teamcode.Subsystems.RobotLocalizer;
 
 @Config
-@TeleOp(name = "SOTM Test", group = "Test")
-public class SOTM extends OpMode {
+@TeleOp(name = "SOTM Blue Test", group = "Test")
+public class SOTMBLUE extends OpMode {
     Robot robot;
     public static double VELOCITY_SCALE = 0.25;
     FtcDashboard dashboard;
     TelemetryPacket packet;
     @Override
     public void init() {
-        robot = new Robot(telemetry, hardwareMap, RobotLocalizer.allianceColor.RED, PoseStorage.savedPose, gamepad1, gamepad2);
+        robot = new Robot(telemetry, hardwareMap, RobotLocalizer.allianceColor.BLUE, PoseStorage.savedPose, gamepad1, gamepad2);
         robot.start();
         dashboard = FtcDashboard.getInstance();
     }
