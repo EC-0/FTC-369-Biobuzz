@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
 
-@TeleOp(name = "Turret Ticks Test")
+@TeleOp(name = "Turret Ticks Test", group = "Test")
 public class TestTurretTicks extends OpMode {
     DcMotorEx turret;
     Drivetrain drivetrain;

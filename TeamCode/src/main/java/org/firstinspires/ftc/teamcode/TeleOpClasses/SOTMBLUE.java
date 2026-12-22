@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Robot;
 import org.firstinspires.ftc.teamcode.Subsystems.RobotLocalizer;
 
 @Config
-@TeleOp(name = "SOTM Blue Test", group = "Test")
+@TeleOp(name = "SOTM Blue Test", group = "Test Teleop")
 public class SOTMBLUE extends OpMode {
     Robot robot;
     public static double VELOCITY_SCALE = 0.25;

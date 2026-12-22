@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Subsystems.FlowerIntake;
 
-@TeleOp(name = "Test Flower Intake")
+@TeleOp(name = "Test Flower Intake", group = "Test")
 public class TestFlowerIntake extends OpMode {
     Servo flowerIntake;
     double flowerIntakePosition = 0;
