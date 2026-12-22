@@ -26,7 +26,7 @@ public class Robot {
     Gamepad gamepad1;
     Gamepad gamepad2;
 
-    private final ElapsedTime tagLostTimer = new ElapsedTime();
+    private ElapsedTime tagLostTimer = new ElapsedTime();
     private boolean usingLimelight = false;
     private boolean turretLockEnabled = false;
     private boolean manualTurret = false;
@@ -87,12 +87,14 @@ public class Robot {
                 double tx = limelight.getTx();
                 turret.limelightTracking();
                 telemetry.addData("Turret locked", "Limelight Active");
-            }else if (currentBotPose != null) {
+
+            } else if (currentBotPose != null) {
                 turret.update(localizer.angleToGoalWithVelocity(telemetry));
                 telemetry.addData("Turret Lock", "ODOMETRY ACTIVE (Moving)");
                 telemetry.addData("Hive Target X", localizer.GOAL_X);
                 telemetry.addData("Hive Target Y", localizer.GOAL_Y);
-                localizer.printTelemetry(telemetry);
+                localizer.printTelem(telemetry);
+
             } else {
                 turret.setPowerRaw(0);
                 telemetry.addData("Turret Lock", "WAITING FOR MOVEMENT");
@@ -131,16 +133,14 @@ public class Robot {
         if (gamepad1.a) {
             intake.intakePower(0.9);
             stopper.setStopper(.1);
-        }else if (gamepad2.b) {
+        } else if (gamepad2.a) {
+            intake.intakePower(0.6);
+            stopper.setStopper(.34);
+        } else if (gamepad2.b) {
             intake.intakePower(-.8);
         } else {
             intake.intakePower(0.0);
             stopper.setStopper(.34);
-        }
-
-        if(gamepad1.b){
-            intake.intakePower(0.6);
-            stopper.setStopper(0.34);
         }
 
         // Flower Intake position
@@ -205,11 +205,13 @@ public class Robot {
         if (currentBotPose != null) {
             telemetry.addData("Robot X", currentBotPose.position.x);
             telemetry.addData("Robot Y", currentBotPose.position.y);
-            telemetry.addData("Robot Heading", Math.toDegrees(currentBotPose.heading.log()));
+            telemetry.addData("Robot Heading",
+                    Math.toDegrees(currentBotPose.heading.log()));
         }
 
         packet.put("Turret Actual Velocity", shooter.getShooterVelocity());
-        packet.put("Turret Desired Power", 3.36048 * distanceToGoal + 1300.87065);
+        packet.put("Turret Desired Power",
+                3.36048 * distanceToGoal + 1300.87065);
 
         telemetry.addData("distance from goal", distanceToGoal);
         telemetry.addData("LIMELIGHT", limelight.tagVisible());
