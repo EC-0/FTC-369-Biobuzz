@@ -64,9 +64,9 @@ public class SOTMBLUE extends OpMode {
         canvas.setStrokeWidth(2);
         canvas.strokeLine(x1, y1, x2, y2);
         double angle = Math.atan2(y2 - y1, x2 - x1);
-        double headLen = 2.0;
+        double headLength = 2.0;
         double headAngle = Math.toRadians(25);
-        canvas.strokeLine(x2, y2, x2 - headLen * Math.cos(angle - headAngle), y2 - headLen * Math.sin(angle - headAngle));
-        canvas.strokeLine(x2, y2, x2 - headLen * Math.cos(angle + headAngle), y2 - headLen * Math.sin(angle + headAngle));
+        canvas.strokeLine(x2, y2, x2 - headLength * Math.cos(angle - headAngle), y2 - headLength * Math.sin(angle - headAngle));
+        canvas.strokeLine(x2, y2, x2 - headLength * Math.cos(angle + headAngle), y2 - headLength * Math.sin(angle + headAngle));
     }
 }
