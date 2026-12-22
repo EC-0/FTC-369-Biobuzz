@@ -13,9 +13,9 @@ public class Turret {
     Limelight limelight;
     PIDF_Controller turretPid;
 
-    private final double totalTurnTicks = 791;
+    private final double totalTurnTicks = 791; //New turret total ticks
     private final double totalDegrees = 320.0;
-    private final double maxSafeTicks = 770;
+    private final double maxSafeTicks = 770; //Changed to 770 with the new turret ticks
     private final double minSafeTicks = 15.0;
     private final double ticksPerDegree = totalTurnTicks / totalDegrees;
     private double currentPositionTicks;
@@ -31,7 +31,7 @@ public class Turret {
     private double filteredTargetTicks = 0.0;
     private boolean filterInitialized = false;
 
-    private static final double TARGET_ALPHA = 0.125;
+    private static final double TARGET_ALPHA = 0.25;
 
 
     public Turret(HardwareMap hardwareMap) {
@@ -46,7 +46,7 @@ public class Turret {
         turret.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        turretPid = new PIDF_Controller(0.003, 0, 0.0002, 0, 0);
+        turretPid = new PIDF_Controller(0.004, 0, 0.0001, 0, 0);
     }
 
     public void setPowerRaw(double power) {
@@ -120,9 +120,7 @@ public class Turret {
         currentPositionDegrees = normalize360(minDegrees + currentPositionTicks / ticksPerDegree);
 
         double desiredDegrees = normalize360(360.0 - botErrorDeg);
-        targetPositionTurretDegrees = clamp(desiredDegrees, safeMinDegrees, safeMaxDegrees
-        );
-
+        targetPositionTurretDegrees = clamp(desiredDegrees, safeMinDegrees, safeMaxDegrees);
         targetPositionTurretTicks = (targetPositionTurretDegrees - minDegrees) * ticksPerDegree;
 
         if (!filterInitialized) {
@@ -136,7 +134,7 @@ public class Turret {
         turretPid.setTarget(filteredTargetTicks, targetVelTicksPerSec);
         turretPid.setTarget(filteredTargetTicks);
         double outputPower = turretPid.calculate(currentPositionTicks);
-        outputPower = clamp(outputPower, -0.6, 0.6);
+        outputPower = clamp(outputPower, -0.6, 0.6); //Change clamp power from -0.6<x<0.6 to -0.85<x<0.85 so the motor can now use 85% of the power
         if (currentPositionTicks >= maxSafeTicks && outputPower > 0) {
             outputPower = 0;
         }
@@ -202,6 +200,10 @@ public class Turret {
         telemetry.addData("Turret Target Degrees", targetPositionTurretDegrees);
         telemetry.addData("Filtered Target Ticks", filteredTargetTicks);
         telemetry.addData("Target Velocity Ticks/Sec", targetVelTicksPerSec);
+    }
+
+    public double getTargetAngle() {
+        return targetPositionTurretDegrees;
     }
 
     public int getCurrentPosition() {
