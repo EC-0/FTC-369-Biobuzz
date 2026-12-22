@@ -8,6 +8,8 @@ import com.acmerobotics.roadrunner.RaceAction;
 import com.acmerobotics.roadrunner.SleepAction;
 
 import org.firstinspires.ftc.teamcode.MecanumDrive;
+import org.firstinspires.ftc.teamcode.Subsystems.FlowerIntake;
+import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.Subsystems.RobotLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
@@ -22,34 +24,25 @@ public class ExtraActions {
     Limelight limelight;
     Shooter shooter;
     Stopper stopper;
+    Intake intake;
+    FlowerIntake flowerIntake;
 
-    public ExtraActions(Turret turret, RobotLocalizer localizer, Limelight limelight, Shooter shooter, Stopper stopper, MecanumDrive drivetrain) {
+    public ExtraActions(Turret turret, RobotLocalizer localizer, Limelight limelight, Shooter shooter, Stopper stopper, MecanumDrive drivetrain, Intake intake, FlowerIntake flowerIntake) {
         this.turret = turret;
         this.localizer = localizer;
         this.limelight = limelight;
         this.shooter = shooter;
         this.stopper = stopper;
         this.drivetrain = drivetrain;
-    }
-
-    // the aiming part of the turret
-    public Action update() {
-        return new Action() {
-            @Override
-            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                turret.update(localizer.angleToGoal());
-                if(limelight.tagVisible()){
-                    turret.limelightTracking();;
-                }
-                return true;
-            }
-        };
+        this.intake = intake;
+        this.flowerIntake = flowerIntake;
     }
 
     public Action maintainOnMove() {
         return new Action() {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                intake.intakePower(0.9);
                 limelight.getClosest();
                 if(limelight.tagVisible()){
                     turret.limelightTracking();;
@@ -70,6 +63,29 @@ public class ExtraActions {
                 new Action() {
                     @Override
                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                        intake.intakePower(0.9);
+                        limelight.getClosest();
+                        if(limelight.tagVisible()){
+                            turret.limelightTracking();;
+                        }
+                        else {
+                            turret.update(localizer.angleToGoal());
+                        }
+                        shooter.regression(localizer.getDistanceToGoal());
+                        stopper.setStopper(0.1);
+                        return true;
+                    }
+                }
+        );
+    }
+
+    public Action shootForLonger() {
+        return new RaceAction(
+                new SleepAction(4),
+                new Action() {
+                    @Override
+                    public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                        intake.intakePower(0.9);
                         limelight.getClosest();
                         if(limelight.tagVisible()){
                             turret.limelightTracking();;
@@ -91,6 +107,7 @@ public class ExtraActions {
                 new Action() {
                     @Override
                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                        intake.intakePower(0.9);
                         limelight.getClosest();
                         if(limelight.tagVisible()){
                             turret.limelightTracking();;
@@ -104,5 +121,44 @@ public class ExtraActions {
                     }
                 }
         );
+    }
+
+    public Action shootOnTheMove() {
+        return new Action() {
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                intake.intakePower(0.9);
+                limelight.getClosest();
+                if(limelight.tagVisible()){
+                    turret.limelightTracking();;
+                }
+                else {
+                    turret.update(localizer.angleToGoal());
+                }
+                shooter.regression(localizer.getDistanceToGoal());
+                stopper.setStopper(0.1);
+                return true;
+            }
+        };
+    }
+
+    public Action raiseFlowerIntake() {
+        return new Action() {
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                flowerIntake.setFlowerIntake(0.7);
+                return false;
+            }
+        };
+    }
+
+    public Action lowerFlowerIntake() {
+        return new Action() {
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                flowerIntake.setFlowerIntake(0.1);
+                return false;
+            }
+        };
     }
 }
