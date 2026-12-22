@@ -87,14 +87,20 @@ public class Robot {
                 double tx = limelight.getTx();
                 turret.limelightTracking();
                 telemetry.addData("Turret locked", "Limelight Active");
-
-            } else if (currentBotPose != null) {
+            }
+            else if(!isMoving && currentBotPose != null){
+                turret.update(localizer.angleToGoal());
+                telemetry.addData("Turret Lock", "ODOMETRY ACTIVE (Moving)");
+                telemetry.addData("Hive Target X", localizer.GOAL_X);
+                telemetry.addData("Hive Target Y", localizer.GOAL_Y);
+                localizer.printTelemetry(telemetry);
+            }
+            else if (currentBotPose != null) {
                 turret.update(localizer.angleToGoalWithVelocity(telemetry));
                 telemetry.addData("Turret Lock", "ODOMETRY ACTIVE (Moving)");
                 telemetry.addData("Hive Target X", localizer.GOAL_X);
                 telemetry.addData("Hive Target Y", localizer.GOAL_Y);
-                localizer.printTelem(telemetry);
-
+                localizer.printTelemetry(telemetry);
             } else {
                 turret.setPowerRaw(0);
                 telemetry.addData("Turret Lock", "WAITING FOR MOVEMENT");

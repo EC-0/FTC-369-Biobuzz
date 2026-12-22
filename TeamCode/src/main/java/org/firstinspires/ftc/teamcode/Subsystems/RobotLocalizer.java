@@ -56,7 +56,7 @@ public class RobotLocalizer {
             GOAL_X = 10;
         }
     }
-    public void printTelem(Telemetry t){
+    public void printTelemetry(Telemetry t){
         t.addData("relative angle:", targetRelativeAngle);
         t.addData("field angle", targetFieldAngle);
     }
