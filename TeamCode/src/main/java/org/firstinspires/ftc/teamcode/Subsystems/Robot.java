@@ -205,13 +205,11 @@ public class Robot {
         if (currentBotPose != null) {
             telemetry.addData("Robot X", currentBotPose.position.x);
             telemetry.addData("Robot Y", currentBotPose.position.y);
-            telemetry.addData("Robot Heading",
-                    Math.toDegrees(currentBotPose.heading.log()));
+            telemetry.addData("Robot Heading", Math.toDegrees(currentBotPose.heading.log()));
         }
 
         packet.put("Turret Actual Velocity", shooter.getShooterVelocity());
-        packet.put("Turret Desired Power",
-                3.36048 * distanceToGoal + 1300.87065);
+        packet.put("Turret Desired Power", 3.36048 * distanceToGoal + 1300.87065);
 
         telemetry.addData("distance from goal", distanceToGoal);
         telemetry.addData("LIMELIGHT", limelight.tagVisible());
