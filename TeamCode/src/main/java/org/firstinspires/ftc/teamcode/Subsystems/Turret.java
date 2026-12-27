@@ -94,11 +94,11 @@ public class Turret {
         filteredTargetTicks = currentPositionTicks;
         filterInitialized = true;
         limelight.getClosest();
-        if(!limelight.tagVisible()){
+        if(limelight.bestId == null){
             turret.setPower(0);
             return;
         }
-        if(Math.abs(limelight.getTx())<1.5){
+        if(Math.abs(limelight.bestTx)<1.5){
             turret.setPower(0);
             return;
         }
@@ -113,7 +113,6 @@ public class Turret {
         }
         turret.setPower(outputPower);
     }
-
 
     public void update(double botErrorDeg) {
         currentPositionTicks = turret.getCurrentPosition();
