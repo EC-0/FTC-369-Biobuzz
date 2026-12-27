@@ -145,10 +145,10 @@ public class Robot {
 
         // Flower Intake position
         if (gamepad1.leftBumperWasPressed()) {
-            if (holdFlowerPose == .8) {
-                holdFlowerPose = 0.05;
+            if (holdFlowerPose == .9) {
+                holdFlowerPose = 0.1;
             } else {
-                holdFlowerPose = .8;
+                holdFlowerPose = .9;
             }
         }
 
