@@ -41,8 +41,8 @@ public class RedSolo extends LinearOpMode {
     ExtraActions ea;
 
     Pose2d initialPose = new Pose2d(62, -14, Math.toRadians(270));
-    Pose2d garden = new Pose2d(62, -59, Math.toRadians(270));
-    Pose2d shoot = new Pose2d(-50, -23, Math.toRadians(180));
+    Pose2d garden = new Pose2d(62, -63, Math.toRadians(270));
+    Pose2d shoot = new Pose2d(-66, -22, Math.toRadians(180));
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -60,17 +60,17 @@ public class RedSolo extends LinearOpMode {
         limelight.switchPipeline(2);
 
         Action startToGarden = drivetrain.actionBuilder(initialPose)
-                .strafeToLinearHeading(new Vector2d(62, -59), Math.toRadians(270))
+                .strafeToLinearHeading(new Vector2d(62, -63), Math.toRadians(270))
                 .build();
 
         Action gardenToShoot = drivetrain.actionBuilder(garden)
                 .strafeToLinearHeading(new Vector2d(50,-10), Math.toRadians(180))
                 .strafeToLinearHeading(new Vector2d(-50, -10), Math.toRadians(180))
-                .strafeToLinearHeading(new Vector2d(-50, -23), Math.toRadians(180))
+                .strafeToLinearHeading(new Vector2d(-66, -22), Math.toRadians(180))
                 .build();
 
         Action shootToFlower2 = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(-56,-23), Math.toRadians(180))
+                .strafeToLinearHeading(new Vector2d(-71,-22), Math.toRadians(180))
                 .build();
 
         Action updateTy = new Action() {
@@ -118,11 +118,22 @@ public class RedSolo extends LinearOpMode {
                         limelightGetClosest,
                         updateTy,
                         new SleepAction(0.5),
-                        limelightGetClosest
+                        limelightGetClosest,
+                        new Action() {
+                            @Override
+                            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                                telemetry.addData("i see tags?", limelight.tagVisible());
+                                telemetry.addData("old ty", ty);
+                                telemetry.addData("new ty", limelight.getTy());
+                                telemetry.update();
+                                return false;
+                            }
+                        }
                 ),
-                poseTracking
+                poseTracking,
+                ea.maintainOnMove()
         ));
-        if (!limelight.tagVisible() || ty < limelight.getTy() + tyMargin) {
+        if (!limelight.tagVisible() || ty < limelight.getTy() - tyMargin) {
             Actions.runBlocking(new RaceAction(
                     new SequentialAction(
                             new RaceAction(
@@ -138,7 +149,8 @@ public class RedSolo extends LinearOpMode {
                             updateTy,
                             ea.shootForLonger()
                     ),
-                    poseTracking
+                    poseTracking,
+                    ea.maintainOnMove()
             ));
         }
         else {
