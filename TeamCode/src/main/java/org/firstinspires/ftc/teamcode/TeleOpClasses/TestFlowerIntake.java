@@ -27,12 +27,14 @@ public class TestFlowerIntake extends OpMode {
         }
     }
 
-    public void flowerIntakeIncrementPosition(){
+    public double flowerIntakeIncrementPosition(){
         flowerIntakePosition += 0.1;
+        return flowerIntakePosition;
     }
 
-    public void flowerIntakeDecrementPosition(){
+    public double flowerIntakeDecrementPosition(){
         flowerIntakePosition -= 0.1;
+        return flowerIntakePosition;
     }
 
 }
