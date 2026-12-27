@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.PIDF_Controller;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 
 @Config
-@TeleOp (name = "shooterPID", group = "Test") @Disabled
+@TeleOp (name = "shooterPID", group = "Test")
 public class TestShooterPID extends OpMode {
     Shooter shooter;
     DcMotor intake;
