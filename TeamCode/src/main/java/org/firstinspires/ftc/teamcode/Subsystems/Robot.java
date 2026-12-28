@@ -176,7 +176,9 @@ public class Robot {
         if(currentBotPose != null && Math.abs(currentBotPose.position.x) > 43.515748 && (RobotLocalizer.allianceColor.BLUE == allianceColor? currentBotPose.position.y > -30 : currentBotPose.position.y < 30)) {
             led.setColor(0.5);
         }
-
+        else{
+            led.setColor(0);
+        }
         // gamepad 2 stuff
         if (gamepad2.yWasPressed()) {
             turret.setPowerRaw(0);
