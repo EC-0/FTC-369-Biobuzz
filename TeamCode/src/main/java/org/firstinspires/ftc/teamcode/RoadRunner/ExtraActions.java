@@ -81,7 +81,7 @@ public class ExtraActions {
 
     public Action shootForLonger() {
         return new RaceAction(
-                new SleepAction(4),
+                new SleepAction(5),
                 new Action() {
                     @Override
                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {

@@ -63,14 +63,17 @@ public class RedSolo extends LinearOpMode {
                 .strafeToLinearHeading(new Vector2d(62, -63), Math.toRadians(270))
                 .build();
 
-        Action gardenToShoot = drivetrain.actionBuilder(garden)
+        Action gardenToShoot1 = drivetrain.actionBuilder(garden)
                 .strafeToLinearHeading(new Vector2d(50,-10), Math.toRadians(180))
+                .build();
+
+        Action gardenToShoot2 = drivetrain.actionBuilder(new Pose2d(50, -10, Math.toRadians(180)))
                 .strafeToLinearHeading(new Vector2d(-50, -10), Math.toRadians(180))
                 .strafeToLinearHeading(new Vector2d(-66, -22), Math.toRadians(180))
                 .build();
 
         Action shootToFlower2 = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(-71,-22), Math.toRadians(180))
+                .strafeToLinearHeading(new Vector2d(-72,-28), Math.toRadians(180))
                 .build();
 
         Action updateTy = new Action() {
@@ -137,9 +140,15 @@ public class RedSolo extends LinearOpMode {
             Actions.runBlocking(new RaceAction(
                     new SequentialAction(
                             new RaceAction(
-                                    gardenToShoot,
+                                    gardenToShoot1,
                                     ea.maintainOnMove()
                             ),
+                            ea.raiseFlowerIntake(),
+                            new RaceAction(
+                                    gardenToShoot2,
+                                    ea.maintainOnMove()
+                            ),
+                            ea.lowerFlowerIntake(),
                             ea.shoot(),
                             new RaceAction(
                                     shootToFlower2,
