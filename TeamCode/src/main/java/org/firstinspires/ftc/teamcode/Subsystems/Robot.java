@@ -210,8 +210,7 @@ public class Robot {
         }
 
         packet.put("Turret Actual Velocity", shooter.getShooterVelocity());
-        packet.put("Turret Desired Power",
-                3.36048 * distanceToGoal + 1300.87065);
+        packet.put("Turret Desired Power", 3.36048 * distanceToGoal + 1300.87065);
 
         telemetry.addData("distance from goal", distanceToGoal);
         telemetry.addData("LIMELIGHT", limelight.tagVisible());
