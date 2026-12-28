@@ -131,9 +131,9 @@ public class Robot {
         }
 
         if (gamepad1.a) {
-            intake.intakePower(0.85);
+            intake.intakePower(0.9);
             stopper.setStopper(.1);
-        } else if (gamepad1.b) {
+        } else if (gamepad2.a) {
             intake.intakePower(0.6);
             stopper.setStopper(.34);
         } else if (gamepad2.b) {
@@ -145,10 +145,10 @@ public class Robot {
 
         // Flower Intake position
         if (gamepad1.leftBumperWasPressed()) {
-            if (holdFlowerPose == .9) {
-                holdFlowerPose = 0.1;
+            if (holdFlowerPose == .8) {
+                holdFlowerPose = 0.05;
             } else {
-                holdFlowerPose = .9;
+                holdFlowerPose = .8;
             }
         }
 
@@ -205,11 +205,13 @@ public class Robot {
         if (currentBotPose != null) {
             telemetry.addData("Robot X", currentBotPose.position.x);
             telemetry.addData("Robot Y", currentBotPose.position.y);
-            telemetry.addData("Robot Heading", Math.toDegrees(currentBotPose.heading.log()));
+            telemetry.addData("Robot Heading",
+                    Math.toDegrees(currentBotPose.heading.log()));
         }
 
         packet.put("Turret Actual Velocity", shooter.getShooterVelocity());
-        packet.put("Turret Desired Power", 3.36048 * distanceToGoal + 1300.87065);
+        packet.put("Turret Desired Power",
+                3.36048 * distanceToGoal + 1300.87065);
 
         telemetry.addData("distance from goal", distanceToGoal);
         telemetry.addData("LIMELIGHT", limelight.tagVisible());

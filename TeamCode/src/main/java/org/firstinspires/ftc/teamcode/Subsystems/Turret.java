@@ -114,6 +114,7 @@ public class Turret {
         turret.setPower(outputPower);
     }
 
+
     public void update(double botErrorDeg) {
         currentPositionTicks = turret.getCurrentPosition();
         currentPositionDegrees = normalize360(minDegrees + currentPositionTicks / ticksPerDegree);
