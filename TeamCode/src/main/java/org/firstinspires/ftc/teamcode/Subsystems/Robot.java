@@ -205,8 +205,7 @@ public class Robot {
         if (currentBotPose != null) {
             telemetry.addData("Robot X", currentBotPose.position.x);
             telemetry.addData("Robot Y", currentBotPose.position.y);
-            telemetry.addData("Robot Heading",
-                    Math.toDegrees(currentBotPose.heading.log()));
+            telemetry.addData("Robot Heading", Math.toDegrees(currentBotPose.heading.log()));
         }
 
         packet.put("Turret Actual Velocity", shooter.getShooterVelocity());
