@@ -20,6 +20,7 @@ public class Robot {
     Shooter shooter;
     Stopper stopper;
     FlowerIntake flowerIntake;
+    LED led;
     RobotLocalizer.allianceColor allianceColor;
     Telemetry telemetry;
     FtcDashboard dash;
@@ -42,17 +43,17 @@ public class Robot {
         shooter = new Shooter(hardwareMap);
         flowerIntake = new FlowerIntake(hardwareMap);
         stopper = new Stopper(hardwareMap);
+        led = new LED(hardwareMap);
+
         this.allianceColor = allianceColor;
         dash = FtcDashboard.getInstance();
         localizer = new RobotLocalizer(hardwareMap, startPose, allianceColor);
         this.gamepad1 = gamepad1;
         this.gamepad2 = gamepad2;
 
-        if (allianceColor == RobotLocalizer.allianceColor.RED) {
-            pipelineColor = 2;
-        }
+        pipelineColor = allianceColor == RobotLocalizer.allianceColor.RED ? 2 : 0;
 
-        limelight.switchPipeline(allianceColor == RobotLocalizer.allianceColor.BLUE ? 0 : 1);
+        limelight.switchPipeline(allianceColor == RobotLocalizer.allianceColor.BLUE ? 0: 2);
         this.telemetry = telemetry;
     }
 
@@ -79,7 +80,7 @@ public class Robot {
             if (limelight.tagVisible()) {
                 tagLostTimer.reset();
                 usingLimelight = true;
-            } else if (tagLostTimer.seconds() > 0.25) {
+            } else if (tagLostTimer.seconds() > 0.1 ) {
                 usingLimelight = false;
             }
 
@@ -136,15 +137,13 @@ public class Robot {
         } else if (gamepad1.b) {
             intake.intakePower(0.6);
             stopper.setStopper(.34);
-        } else if (gamepad2.b) {
-            intake.intakePower(-.8);
         } else {
             intake.intakePower(0.0);
             stopper.setStopper(.34);
         }
 
-        // Flower Intake position
-        if (gamepad1.leftBumperWasPressed()) {
+        //Flower Intake find pos value if .1 or .9
+        if(gamepad1.leftBumperWasPressed()) {
             if (holdFlowerPose == .8) {
                 holdFlowerPose = 0.05;
             } else {
@@ -164,16 +163,21 @@ public class Robot {
 
         shooter.setShooterPower(distanceToGoal);
 
-        if (currentBotPose != null) {
-            // 1 scoring, 2 audience
-            if (currentBotPose.position.x < 0) {
+        if(currentBotPose != null) {
+            //1 scoring 2 raudience
+            if (currentBotPose.position.x > 0) {
                 limelight.switchPipeline(pipelineColor);
             } else {
                 limelight.switchPipeline(1 + pipelineColor);
             }
         }
 
-        // Gamepad 2 controls
+        //SET LED TO GREEN
+        if(currentBotPose != null && Math.abs(currentBotPose.position.x) > 43.515748 /*&& (RobotLocalizer.allianceColor.BLUE == allianceColor? currentBotPose.position.y > -30 :)*/) {
+            led.setColor(0.5);
+        }
+
+        // gamepad 2 stuff
         if (gamepad2.yWasPressed()) {
             turret.setPowerRaw(0);
         }
