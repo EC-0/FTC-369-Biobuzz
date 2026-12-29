@@ -17,7 +17,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.PIDF_Controller;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 
 @Config
-@TeleOp(name = "TestTurretPID")
+@TeleOp(name = "TestTurretPID", group = "Test")
 public class TestTurretPIDTeleop extends OpMode {
 
     public static double kp = 0.0;
@@ -79,9 +79,7 @@ public class TestTurretPIDTeleop extends OpMode {
         telemetry.addData("kS", kS);
         telemetry.addData("kV", kV);
         telemetry.update();
-//        if(gamepad1.x) {
-            turret.setPIDCoefficients(kp, kI, kd, kS, kV);
-//        }
+        turret.setPIDCoefficients(kp, kI, kd, kS, kV);
     }
     
 }

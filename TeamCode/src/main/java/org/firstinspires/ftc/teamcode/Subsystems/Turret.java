@@ -31,8 +31,7 @@ public class Turret {
     private double filteredTargetTicks = 0.0;
     private boolean filterInitialized = false;
 
-    private static final double TARGET_ALPHA = 0.25;
-
+    private static final double TARGET_ALPHA = 1.0; //previous 1.0, previous 0.65, previous 0.25
 
     public Turret(HardwareMap hardwareMap) {
 
@@ -46,7 +45,7 @@ public class Turret {
         turret.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        turretPid = new PIDF_Controller(0.004, 0, 0.0001, 0, 0);
+        turretPid = new PIDF_Controller(0.007, 0, 0.0001, 0, 0);
     }
 
     public void setPowerRaw(double power) {
@@ -132,7 +131,7 @@ public class Turret {
 
         updateTargetVelocity();
         turretPid.setTarget(filteredTargetTicks, targetVelTicksPerSec);
-        turretPid.setTarget(filteredTargetTicks);
+        //turretPid.setTarget(filteredTargetTicks);
         double outputPower = turretPid.calculate(currentPositionTicks);
         outputPower = clamp(outputPower, -0.6, 0.6); //Change clamp power from -0.6<x<0.6 to -0.85<x<0.85 so the motor can now use 85% of the power
         if (currentPositionTicks >= maxSafeTicks && outputPower > 0) {
