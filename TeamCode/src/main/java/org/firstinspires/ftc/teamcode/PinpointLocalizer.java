@@ -110,7 +110,6 @@ public final class PinpointLocalizer implements Localizer {
     */
 
 
-
     public double getAngleToRadians(double targetX, double targetY, Pose2d currentPose, Telemetry telemetry) {
         double dx = targetX - currentPose.position.x;
         double dy = targetY - currentPose.position.y;
