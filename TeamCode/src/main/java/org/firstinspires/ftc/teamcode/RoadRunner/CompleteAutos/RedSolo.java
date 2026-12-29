@@ -73,7 +73,7 @@ public class RedSolo extends LinearOpMode {
                 .build();
 
         Action shootToFlower2 = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(-73,-28), Math.toRadians(180))
+                .strafeToLinearHeading(new Vector2d(-70,-26), Math.toRadians(180))
                 .build();
 
         Action updateTy = new Action() {
