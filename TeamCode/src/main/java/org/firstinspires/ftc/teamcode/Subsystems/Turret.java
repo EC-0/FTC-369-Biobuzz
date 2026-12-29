@@ -31,7 +31,7 @@ public class Turret {
     private double filteredTargetTicks = 0.0;
     private boolean filterInitialized = false;
 
-    private static final double TARGET_ALPHA = 0.65; //previous 0.50, previous 0.25
+    private static final double TARGET_ALPHA = 1.0; //previous 1.0, previous 0.65, previous 0.25
 
 
     public Turret(HardwareMap hardwareMap) {
