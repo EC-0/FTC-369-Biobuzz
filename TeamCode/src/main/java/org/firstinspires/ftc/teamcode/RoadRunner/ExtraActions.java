@@ -161,4 +161,14 @@ public class ExtraActions {
             }
         };
     }
+
+    public Action pipelineSwitch(int pipeline) {
+        return new Action() {
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                limelight.switchPipeline(pipeline);
+                return false;
+            }
+        };
+    }
 }

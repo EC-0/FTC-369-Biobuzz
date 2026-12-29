@@ -139,6 +139,7 @@ public class RedSolo extends LinearOpMode {
         if (!limelight.tagVisible() || ty < limelight.getTy() - tyMargin) {
             Actions.runBlocking(new RaceAction(
                     new SequentialAction(
+                            ea.pipelineSwitch(3),
                             new RaceAction(
                                     gardenToShoot1,
                                     ea.maintainOnMove()
