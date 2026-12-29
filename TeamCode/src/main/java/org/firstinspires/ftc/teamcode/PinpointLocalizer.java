@@ -109,62 +109,8 @@ public final class PinpointLocalizer implements Localizer {
     If the compensation is consistently too strong decrease 1.1, if the compensation is consistently too weak increase 1.1
     */
 
-    public double getAngleToRadians(double targetX, double targetY, Pose2d currentPose, Telemetry telemetry){
-        final double PROJECTILE_SPEED = 243.3;
-        double rx = targetX - currentPose.position.x;
-        double ry = targetY - currentPose.position.y;
 
-        double vx = getVelocityX();
-        double vy = getVelocityY();
 
-        double distanceSquared = Math.pow(rx,2) + Math.pow(ry,2);
-        if(distanceSquared < 1e-8){
-            return 0;
-        }
-        double a = Math.pow(vx,2) + Math.pow(vy,2) - Math.pow(PROJECTILE_SPEED,2);
-        double b = -2 * (rx*vx + ry * vy);
-        double c = distanceSquared;
-        double flightTime = Double.POSITIVE_INFINITY;
-        if(Math.abs(a)<1e-9){
-            if(Math.abs(b)>1e-9){
-                double t = -c/b;
-                if(t>0){
-                    flightTime = t;
-                }
-            }
-        } else {
-            double discriminant = Math.pow(b,2) - 4.0 * a * c;
-            if(discriminant >= 0){
-                double sqrtD = Math.sqrt(discriminant);
-                double t1 = (-b + sqrtD) / (2.0 * a);
-                double t2 = (-b - sqrtD) / (2.0 * a);
-                if(t1 > 0){
-                    flightTime = t1;
-                }
-                if(t2 > 0 && t2 < flightTime){
-                    flightTime = t2;
-                }
-            }
-        }
-        if(!Double.isFinite(flightTime)){
-            telemetry.addData("Intercept valid", false);
-            return Math.atan2(ry, rx);
-        }
-        double launchX = rx/flightTime - vx;
-        double launchY = ry/flightTime - vy;
-        double angle = Math.atan2(launchY, launchX);
-
-        telemetry.addData("Intercept valid", true);
-        telemetry.addData("Flight time", flightTime);
-        telemetry.addData("Projectile speed", PROJECTILE_SPEED);
-        telemetry.addData("Robot VX", vx);
-        telemetry.addData("Robot VY", vy);
-        telemetry.addData("Launch X", launchX);
-        telemetry.addData("Launch Y", launchY);
-        telemetry.addData("Intercept Angle", Math.toDegrees(angle));
-        return angle;
-    }
-    /*
     public double getAngleToRadians(double targetX, double targetY, Pose2d currentPose, Telemetry telemetry) {
         double dx = targetX - currentPose.position.x;
         double dy = targetY - currentPose.position.y;
@@ -186,7 +132,7 @@ public final class PinpointLocalizer implements Localizer {
 
         return Math.atan2(compensatedY, compensatedX);
     }
-    */
+
 
     public double getVelocityX(){
         return driver.getVelX(DistanceUnit.INCH);
