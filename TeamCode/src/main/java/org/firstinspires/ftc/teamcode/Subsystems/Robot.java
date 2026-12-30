@@ -164,7 +164,7 @@ public class Robot {
         shooter.setShooterPower(distanceToGoal);
 
         if (currentBotPose != null) {
-            //1 scoring 2 raudience
+            //1 scoring 2 audience
             if (currentBotPose.position.x > 0) {
                 limelight.switchPipeline(pipelineColor);
             } else {

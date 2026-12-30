@@ -111,6 +111,7 @@ public final class PinpointLocalizer implements Localizer {
 
 
     //Test the velocity compensation error required
+   /*
     public double getAngleToRadians(double targetX, double targetY, Pose2d currentPose, Telemetry telemetry) {
         double dx = targetX - currentPose.position.x;
         double dy = targetY - currentPose.position.y;
@@ -131,6 +132,44 @@ public final class PinpointLocalizer implements Localizer {
         telemetry.addData("Compensated Y", compensatedY);
 
         return Math.atan2(compensatedY, compensatedX);
+    }
+    */
+    public double getAngleToRadians(double targetX, double targetY, Pose2d currentPose, Telemetry telemetry) {
+        double dx = targetX - currentPose.position.x;
+        double dy = targetY - currentPose.position.y;
+
+        double distance = Math.hypot(dx, dy);
+
+        if (distance < 0.0001) {
+            return 0;
+        }
+        // Field-relative robot velocity
+        double vxField = getVelocityX();
+        double vyField = getVelocityY();
+        // Estimated ball velocity in inches per second
+        double ballSpeed = 243.3;
+        // Start with the uncompensated flight time
+        double flightTime = distance / ballSpeed;
+        double compensatedX = dx;
+        double compensatedY = dy;
+        // Iteratively estimate projectile flight time
+        for (int i = 0; i < 3; i++) {
+            compensatedX = dx - vxField * flightTime;
+            compensatedY = dy - vyField * flightTime;
+            double compensatedDistance = Math.hypot(compensatedX, compensatedY);
+            flightTime = compensatedDistance / ballSpeed;
+        }
+        double targetAngle = Math.atan2(compensatedY, compensatedX);
+
+        telemetry.addData("Pinpoint VX", vxField);
+        telemetry.addData("Pinpoint VY", vyField);
+        telemetry.addData("Robot Speed", Math.hypot(vxField, vyField));
+        telemetry.addData("Flight Time", flightTime);
+        telemetry.addData("Compensated X", compensatedX);
+        telemetry.addData("Compensated Y", compensatedY);
+        telemetry.addData("Lead Angle", Math.toDegrees(targetAngle));
+
+        return targetAngle;
     }
 
 
