@@ -238,7 +238,6 @@ public class Robot {
     public double getX() {
         return localizer.getBotPose().position.x;
     }
-
     public double getY() {
         return localizer.getBotPose().position.y;
     }
