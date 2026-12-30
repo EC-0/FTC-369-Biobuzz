@@ -130,7 +130,6 @@ public final class PinpointLocalizer implements Localizer {
         telemetry.addData("Robot Speed", Math.hypot(vxField, vyField));
         telemetry.addData("Compensated X", compensatedX);
         telemetry.addData("Compensated Y", compensatedY);
-
         return Math.atan2(compensatedY, compensatedX);
     }
 
