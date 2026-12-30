@@ -34,6 +34,8 @@ public class Robot {
     private double holdFlowerPose = .8;
     private int pipelineColor = 0;
 
+    private boolean isMoving = false;
+
     public Robot(Telemetry telemetry, HardwareMap hardwareMap, RobotLocalizer.allianceColor allianceColor, Pose2d startPose, Gamepad gamepad1, Gamepad gamepad2) {
         drive = new Drivetrain(hardwareMap);
         intake = new Intake(hardwareMap);
@@ -72,6 +74,7 @@ public class Robot {
         drive.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.left_trigger, gamepad1.right_trigger);
 
         // Check actual robot movement using Pinpoint velocity (inches per second)
+/*
         double robotSpeed = Math.hypot(localizer.getVelocityX(), localizer.getVelocityY());
 
         boolean isMoving = robotSpeed > 1.0;
@@ -101,6 +104,42 @@ public class Robot {
                 telemetry.addData("Turret Lock", "WAITING FOR MOVEMENT");
             }
 
+        } else {
+            telemetry.addData("Turret Lock", "DISABLED");
+            if (!manualTurret) {
+                turret.setPowerRaw(0);
+            }
+        }
+ */
+
+        double robotSpeed = Math.hypot(localizer.getVelocityX(), localizer.getVelocityY());
+        if (robotSpeed > 3.0) {
+            isMoving = true;
+        } else if (robotSpeed < 0.5) {
+            isMoving = false;
+        }
+
+        if (turretLockEnabled && !manualTurret) {
+            if (limelight.tagVisible()) {
+                tagLostTimer.reset();
+                usingLimelight = true;
+            } else if (tagLostTimer.seconds() > 0.4) {
+                usingLimelight = false;
+            }
+
+            if (!isMoving && usingLimelight) {
+                turret.limelightTracking();
+                telemetry.addData("Turret locked", "Limelight Active");
+            } else if (currentBotPose != null) {
+                turret.update(localizer.angleToGoalWithVelocity(telemetry));
+                telemetry.addData("Turret Lock", "ODOMETRY ACTIVE (Moving)");
+                telemetry.addData("Hive Target X", localizer.GOAL_X);
+                telemetry.addData("Hive Target Y", localizer.GOAL_Y);
+                localizer.printTelem(telemetry);
+            } else {
+                turret.setPowerRaw(0);
+                telemetry.addData("Turret Lock", "WAITING FOR MOVEMENT");
+            }
         } else {
             telemetry.addData("Turret Lock", "DISABLED");
             if (!manualTurret) {
