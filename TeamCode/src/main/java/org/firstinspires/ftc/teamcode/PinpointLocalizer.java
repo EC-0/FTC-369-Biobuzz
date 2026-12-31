@@ -134,6 +134,7 @@ public final class PinpointLocalizer implements Localizer {
     }
 
 
+//Same transformative velocity for upside and downside converted into fieldVelocity, for the velocity getter methods
     private Vector2d getFieldVelocity() {
         Vector2d pinpointVelocity = new Vector2d(driver.getVelX(DistanceUnit.INCH), driver.getVelY(DistanceUnit.INCH));
         return Rotation2d.fromDouble(txWorldPinpoint.heading.log()).times(pinpointVelocity);
