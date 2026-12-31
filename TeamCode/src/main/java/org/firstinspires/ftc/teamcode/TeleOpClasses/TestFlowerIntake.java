@@ -20,14 +20,27 @@ public class TestFlowerIntake extends OpMode {
     @Override
     public void loop() {
         if(gamepad1.aWasPressed()){
-            flowerIntake.setPosition(flowerIntakePosition += 0.1);
+            flowerIntake.setPosition(incrementFlowerIntake());
         }
         if (gamepad1.bWasPressed()) {
-            flowerIntake.setPosition(flowerIntakePosition -= 0.1);
+            flowerIntake.setPosition(decrementFlowerIntake());
         }
 
         telemetry.addData("current servo position", flowerIntake.getPosition());
         telemetry.update();
+    }
+
+    public double incrementFlowerIntake(){
+        flowerIntakePosition += 0.5;
+        return flowerIntakePosition;
+    }
+
+    public double decrementFlowerIntake(){
+        flowerIntakePosition -= 0.5;
+        return flowerIntakePosition;
+    }
+    public double getFlowerIntakePosition(){
+        return flowerIntakePosition;
     }
 
 

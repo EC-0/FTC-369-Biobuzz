@@ -53,7 +53,7 @@ public class Robot {
 
         pipelineColor = allianceColor == RobotLocalizer.allianceColor.RED ? 2 : 0;
 
-        limelight.switchPipeline(allianceColor == RobotLocalizer.allianceColor.BLUE ? 0: 2);
+        limelight.switchPipeline(allianceColor == RobotLocalizer.allianceColor.BLUE ? 0 : 2);
         this.telemetry = telemetry;
     }
 
@@ -80,7 +80,7 @@ public class Robot {
             if (limelight.tagVisible()) {
                 tagLostTimer.reset();
                 usingLimelight = true;
-            } else if (tagLostTimer.seconds() > 0.1 ) {
+            } else if (tagLostTimer.seconds() > 0.1) {
                 usingLimelight = false;
             }
 
@@ -143,7 +143,7 @@ public class Robot {
         }
 
         //Flower Intake find pos value if .1 or .9
-        if(gamepad1.leftBumperWasPressed()) {
+        if (gamepad1.leftBumperWasPressed()) {
             if (holdFlowerPose == .8) {
                 holdFlowerPose = 0.05;
             } else {
@@ -163,8 +163,8 @@ public class Robot {
 
         shooter.setShooterPower(distanceToGoal);
 
-        if(currentBotPose != null) {
-            //1 scoring 2 raudience
+        if (currentBotPose != null) {
+            //1 scoring 2 audience
             if (currentBotPose.position.x > 0) {
                 limelight.switchPipeline(pipelineColor);
             } else {
@@ -175,8 +175,7 @@ public class Robot {
         //SET LED TO GREEN
         if(currentBotPose != null && Math.abs(currentBotPose.position.x) > 43.515748 && (RobotLocalizer.allianceColor.BLUE == allianceColor? currentBotPose.position.y > -30 : currentBotPose.position.y < 30) && usingLimelight) {
             led.setColor(0.5);
-        }
-        else{
+        } else {
             led.setColor(0);
         }
         // gamepad 2 stuff
@@ -239,7 +238,6 @@ public class Robot {
     public double getX() {
         return localizer.getBotPose().position.x;
     }
-
     public double getY() {
         return localizer.getBotPose().position.y;
     }
