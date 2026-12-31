@@ -173,7 +173,7 @@ public class Robot {
         }
 
         //SET LED TO GREEN
-        if (currentBotPose != null && Math.abs(currentBotPose.position.x) > 43.515748 && (RobotLocalizer.allianceColor.BLUE == allianceColor ? currentBotPose.position.y > -30 : currentBotPose.position.y < 30)) {
+        if(currentBotPose != null && Math.abs(currentBotPose.position.x) > 43.515748 && (RobotLocalizer.allianceColor.BLUE == allianceColor? currentBotPose.position.y > -30 : currentBotPose.position.y < 30) && usingLimelight) {
             led.setColor(0.5);
         } else {
             led.setColor(0);
