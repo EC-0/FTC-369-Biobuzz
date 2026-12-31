@@ -140,7 +140,6 @@ public final class PinpointLocalizer implements Localizer {
         return Rotation2d.fromDouble(txWorldPinpoint.heading.log()).times(pinpointVelocity);
     }
     public double getVelocityX(){
-
         return getFieldVelocity().x;
     }
     public double getVelocityY(){
