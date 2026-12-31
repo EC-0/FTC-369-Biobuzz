@@ -57,7 +57,8 @@ public class Shooter{
     }
     public void regression(double distanceToHive) {
         //double targetVelocity = 10.31616 * distanceToHive + 945.07026;
-        targetVelocity = 3.36048 * distanceToHive + 1300.87065 + verticalTranslation;
+        //targetVelocity = 3.36048 * distanceToHive + 1300.87065 + verticalTranslation;
+        targetVelocity = 3.36048 * distanceToHive + 1325.87065 + verticalTranslation;
         //targetVelocity = 3.56156 * distanceToHive + 1346.45309 + verticalTranslation;
         setPIDTarget(targetVelocity);
         fly1.setPower(shooterPID(fly1.getVelocity()));
