@@ -34,6 +34,8 @@ public class Robot {
     private double holdFlowerPose = .8;
     private int pipelineColor = 0;
 
+    private boolean isRobotMoving = false;
+
     public Robot(Telemetry telemetry, HardwareMap hardwareMap, RobotLocalizer.allianceColor allianceColor, Pose2d startPose, Gamepad gamepad1, Gamepad gamepad2) {
         drive = new Drivetrain(hardwareMap);
         intake = new Intake(hardwareMap);
@@ -74,7 +76,7 @@ public class Robot {
         // Check actual robot movement using Pinpoint velocity (inches per second)
         double robotSpeed = Math.hypot(localizer.getVelocityX(), localizer.getVelocityY());
 
-        boolean isMoving = robotSpeed > 1.0;
+        isRobotMoving = isRobotMoving ? robotSpeed > 0.75 : robotSpeed > 1.5;
 
         if (turretLockEnabled && !manualTurret) {
             if (limelight.tagVisible()) {
@@ -84,7 +86,7 @@ public class Robot {
                 usingLimelight = false;
             }
 
-            if (!isMoving && usingLimelight) {
+            if (!isRobotMoving && usingLimelight) {
                 double tx = limelight.getTx();
                 turret.limelightTracking();
                 telemetry.addData("Turret locked", "Limelight Active");
@@ -205,7 +207,9 @@ public class Robot {
 
         telemetry.addData("flyPower", shooter.getFlyPower());
         telemetry.addData("Robot Speed (in/s)", robotSpeed);
-        telemetry.addData("Robot Moving", isMoving);
+        telemetry.addData("Robot Moving", isRobotMoving);
+        telemetry.addData("Robot Speed (in/s)", robotSpeed);
+        telemetry.addData("Robot Moving", isRobotMoving);
 
         if (currentBotPose != null) {
             telemetry.addData("Robot X", currentBotPose.position.x);
