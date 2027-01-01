@@ -83,7 +83,4 @@ public class RobotLocalizer {
         targetRelativeAngle = AngleUnit.normalizeRadians(targetFieldAngle - currentPose.heading.log());
         return Math.toDegrees(targetRelativeAngle) % 360;
     }
-
-
-
 }

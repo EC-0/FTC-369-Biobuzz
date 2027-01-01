@@ -34,6 +34,8 @@ public class Robot {
     private double holdFlowerPose = .8;
     private int pipelineColor = 0;
 
+    private boolean isRobotMoving = false;
+
     public Robot(Telemetry telemetry, HardwareMap hardwareMap, RobotLocalizer.allianceColor allianceColor, Pose2d startPose, Gamepad gamepad1, Gamepad gamepad2) {
         drive = new Drivetrain(hardwareMap);
         intake = new Intake(hardwareMap);
@@ -53,7 +55,7 @@ public class Robot {
 
         pipelineColor = allianceColor == RobotLocalizer.allianceColor.RED ? 2 : 0;
 
-        limelight.switchPipeline(allianceColor == RobotLocalizer.allianceColor.BLUE ? 0: 2);
+        limelight.switchPipeline(allianceColor == RobotLocalizer.allianceColor.BLUE ? 0 : 2);
         this.telemetry = telemetry;
     }
 
@@ -74,17 +76,17 @@ public class Robot {
         // Check actual robot movement using Pinpoint velocity (inches per second)
         double robotSpeed = Math.hypot(localizer.getVelocityX(), localizer.getVelocityY());
 
-        boolean isMoving = robotSpeed > 1.0;
+        isRobotMoving = isRobotMoving ? robotSpeed > 0.75 : robotSpeed > 1.5;
 
         if (turretLockEnabled && !manualTurret) {
             if (limelight.tagVisible()) {
                 tagLostTimer.reset();
                 usingLimelight = true;
-            } else if (tagLostTimer.seconds() > 0.1 ) {
+            } else if (tagLostTimer.seconds() > 0.1) {
                 usingLimelight = false;
             }
 
-            if (!isMoving && usingLimelight) {
+            if (!isRobotMoving && usingLimelight) {
                 double tx = limelight.getTx();
                 turret.limelightTracking();
                 telemetry.addData("Turret locked", "Limelight Active");
@@ -143,7 +145,7 @@ public class Robot {
         }
 
         //Flower Intake find pos value if .1 or .9
-        if(gamepad1.leftBumperWasPressed()) {
+        if (gamepad1.leftBumperWasPressed()) {
             if (holdFlowerPose == .8) {
                 holdFlowerPose = 0.05;
             } else {
@@ -163,8 +165,8 @@ public class Robot {
 
         shooter.setShooterPower(distanceToGoal);
 
-        if(currentBotPose != null) {
-            //1 scoring 2 raudience
+        if (currentBotPose != null) {
+            //1 scoring 2 audience
             if (currentBotPose.position.x > 0) {
                 limelight.switchPipeline(pipelineColor);
             } else {
@@ -173,10 +175,9 @@ public class Robot {
         }
 
         //SET LED TO GREEN
-        if(currentBotPose != null && Math.abs(currentBotPose.position.x) > 43.515748 && (RobotLocalizer.allianceColor.BLUE == allianceColor? currentBotPose.position.y > -30 : currentBotPose.position.y < 30)) {
+        if(currentBotPose != null && Math.abs(currentBotPose.position.x) > 43.515748 && (RobotLocalizer.allianceColor.BLUE == allianceColor? currentBotPose.position.y > -30 : currentBotPose.position.y < 30) && usingLimelight) {
             led.setColor(0.5);
-        }
-        else{
+        } else {
             led.setColor(0);
         }
         // gamepad 2 stuff
@@ -206,7 +207,9 @@ public class Robot {
 
         telemetry.addData("flyPower", shooter.getFlyPower());
         telemetry.addData("Robot Speed (in/s)", robotSpeed);
-        telemetry.addData("Robot Moving", isMoving);
+        telemetry.addData("Robot Moving", isRobotMoving);
+        telemetry.addData("Robot Speed (in/s)", robotSpeed);
+        telemetry.addData("Robot Moving", isRobotMoving);
 
         if (currentBotPose != null) {
             telemetry.addData("Robot X", currentBotPose.position.x);
@@ -239,7 +242,6 @@ public class Robot {
     public double getX() {
         return localizer.getBotPose().position.x;
     }
-
     public double getY() {
         return localizer.getBotPose().position.y;
     }

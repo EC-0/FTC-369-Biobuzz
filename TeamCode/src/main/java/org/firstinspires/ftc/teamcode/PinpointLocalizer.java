@@ -110,6 +110,7 @@ public final class PinpointLocalizer implements Localizer {
     */
 
 
+    //Test the velocity compensation error required
 
     public double getAngleToRadians(double targetX, double targetY, Pose2d currentPose, Telemetry telemetry) {
         double dx = targetX - currentPose.position.x;
@@ -129,15 +130,19 @@ public final class PinpointLocalizer implements Localizer {
         telemetry.addData("Robot Speed", Math.hypot(vxField, vyField));
         telemetry.addData("Compensated X", compensatedX);
         telemetry.addData("Compensated Y", compensatedY);
-
         return Math.atan2(compensatedY, compensatedX);
     }
 
 
+    //Same transformative velocity for upside and downside converted into fieldVelocity, for the velocity getter methods
+    private Vector2d getFieldVelocity() {
+        Vector2d pinpointVelocity = new Vector2d(driver.getVelX(DistanceUnit.INCH), driver.getVelY(DistanceUnit.INCH));
+        return Rotation2d.fromDouble(txWorldPinpoint.heading.log()).times(pinpointVelocity);
+    }
     public double getVelocityX(){
-        return driver.getVelX(DistanceUnit.INCH);
+        return getFieldVelocity().x;
     }
     public double getVelocityY(){
-        return driver.getVelY(DistanceUnit.INCH);
+        return getFieldVelocity().y;
     }
 }
