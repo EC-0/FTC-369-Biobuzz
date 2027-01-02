@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
+import com.acmerobotics.roadrunner.ParallelAction;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.RaceAction;
 import com.acmerobotics.roadrunner.SequentialAction;
@@ -28,7 +29,7 @@ import org.firstinspires.ftc.teamcode.RoadRunner.ExtraActions;
 @Autonomous (name = "Red Solo")
 public class RedSolo extends LinearOpMode {
 
-    double ty, tyMargin = 5;
+    double ty, tyMargin = 0.05;
 
     Shooter shooter;
     Limelight limelight;
@@ -42,7 +43,9 @@ public class RedSolo extends LinearOpMode {
 
     Pose2d initialPose = new Pose2d(62, -14, Math.toRadians(270));
     Pose2d garden = new Pose2d(62, -63, Math.toRadians(270));
-    Pose2d shoot = new Pose2d(-66, -22, Math.toRadians(180));
+    Pose2d shoot = new Pose2d(-65, -22, Math.toRadians(180));
+    Pose2d flower = new Pose2d(-70,-25, Math.toRadians(180));
+    Pose2d otherFlower = new Pose2d(23, -64, Math.toRadians(270));
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -59,6 +62,14 @@ public class RedSolo extends LinearOpMode {
 
         limelight.switchPipeline(2);
 
+        Action startToOtherFlower = drivetrain.actionBuilder(initialPose)
+                .strafeToLinearHeading(new Vector2d(23,-64), Math.toRadians(270))
+                .build();
+
+        Action gardenToStart = drivetrain.actionBuilder(garden)
+                .strafeToLinearHeading(new Vector2d(62, -14), Math.toRadians(270))
+                .build();
+
         Action startToGarden = drivetrain.actionBuilder(initialPose)
                 .strafeToLinearHeading(new Vector2d(62, -63), Math.toRadians(270))
                 .build();
@@ -72,9 +83,30 @@ public class RedSolo extends LinearOpMode {
                 .strafeToLinearHeading(new Vector2d(-66, -22), Math.toRadians(180))
                 .build();
 
-        Action shootToFlower2 = drivetrain.actionBuilder(shoot)
-                .strafeToLinearHeading(new Vector2d(-70,-26), Math.toRadians(180))
+        Action gardenToShoot = drivetrain.actionBuilder(garden)
+                .setTangent(Math.toRadians(90))
+                .splineToSplineHeading(new Pose2d(38, -13, Math.toRadians(180)), Math.toRadians(180))
+                .splineToSplineHeading(new Pose2d(-65, -13, Math.toRadians(180)), Math.toRadians(180))
                 .build();
+
+        Action shootToFlower = drivetrain.actionBuilder(shoot)
+                .strafeToLinearHeading(new Vector2d(-70,-25), Math.toRadians(180))
+                .build();
+
+        Action flowerToOtherFlower = drivetrain.actionBuilder(flower)
+                .strafeToLinearHeading(new Vector2d(23,-64), Math.toRadians(270))
+                .build();
+
+        Action intakeFromFlower = new Action() {
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+                new ParallelAction(
+                        new SleepAction(3),
+                        ea.prepare()
+                );
+                return false;
+            }
+        };
 
         Action updateTy = new Action() {
             @Override
@@ -141,58 +173,94 @@ public class RedSolo extends LinearOpMode {
                     new SequentialAction(
                             ea.pipelineSwitch(3),
                             new RaceAction(
-                                    gardenToShoot1,
+                                    gardenToShoot,
                                     ea.maintainOnMove()
                             ),
-                            ea.raiseFlowerIntake(),
-                            new RaceAction(
-                                    gardenToShoot2,
-                                    ea.maintainOnMove()
-                            ),
-                            ea.lowerFlowerIntake(),
                             ea.shoot(),
                             new RaceAction(
-                                    shootToFlower2,
+                                    shootToFlower,
                                     ea.maintainOnMove()
                             ),
                             limelightGetClosest,
                             updateTy,
-                            ea.shootForLonger()
+                            ea.shootForLonger(),
+                            flowerToOtherFlower,
+                            intakeFromFlower
+                            // add checking tags after flower idk?
                     ),
                     poseTracking,
                     ea.maintainOnMove()
             ));
         }
         else {
-
+            Actions.runBlocking(new RaceAction(
+                    new SequentialAction(
+                            gardenToStart,
+                            ea.shoot(),
+                            startToOtherFlower,
+                            intakeFromFlower
+                            // add checking tags after flower idk?
+                    ),
+                    poseTracking,
+                    ea.maintainOnMove()
+            ));
         }
 
-//        Actions.runBlocking(ea.raiseFlowerIntake());
-//
-//        Actions.runBlocking(ea.prepare());
-//        Actions.runBlocking(ea.shoot());
-//        Actions.runBlocking(ea.lowerFlowerIntake());
 //        Actions.runBlocking(new RaceAction(
-//                startToGarden,
+//                new SequentialAction(
+//                        ea.raiseFlowerIntake(),
+//                        ea.prepare(),
+//                        ea.shoot(),
+//                        ea.lowerFlowerIntake(),
+//                        new RaceAction(
+//                                startToGarden,
+//                                ea.maintainOnMove()
+//                        ),
+//                        new SleepAction(0.5),
+//                        limelightGetClosest,
+//                        updateTy,
+//                        new SleepAction(0.5),
+//                        limelightGetClosest,
+//                        new Action() {
+//                            @Override
+//                            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+//                                telemetry.addData("i see tags?", limelight.tagVisible());
+//                                telemetry.addData("old ty", ty);
+//                                telemetry.addData("new ty", limelight.getTy());
+//                                telemetry.update();
+//                                return false;
+//                            }
+//                        }
+//                ),
+//                poseTracking,
 //                ea.maintainOnMove()
 //        ));
-//        Actions.runBlocking(new SleepAction(0.5));
-//        ty = limelight.getTy();
-//        Actions.runBlocking(new SleepAction(0.5));
-//        limelight.getClosest();
-//        if (!limelight.tagVisible() || ty < limelight.getTy() + tyMargin) {
+//        if (!limelight.tagVisible() || ty < limelight.getTy() - tyMargin) {
 //            Actions.runBlocking(new RaceAction(
-//                    gardenToShoot,
+//                    new SequentialAction(
+//                            ea.pipelineSwitch(3),
+//                            new RaceAction(
+//                                    gardenToShoot1,
+//                                    ea.maintainOnMove()
+//                            ),
+//                            ea.raiseFlowerIntake(),
+//                            new RaceAction(
+//                                    gardenToShoot2,
+//                                    ea.maintainOnMove()
+//                            ),
+//                            ea.lowerFlowerIntake(),
+//                            ea.shoot(),
+//                            new RaceAction(
+//                                    shootToFlower2,
+//                                    ea.maintainOnMove()
+//                            ),
+//                            limelightGetClosest,
+//                            updateTy,
+//                            ea.shootForLonger()
+//                    ),
+//                    poseTracking,
 //                    ea.maintainOnMove()
 //            ));
-//            Actions.runBlocking(ea.shoot());
-//            Actions.runBlocking(new RaceAction(
-//                    shootToFlower2,
-//                    ea.maintainOnMove()
-//            ));
-//            limelight.getClosest();
-//            ty = limelight.getTy();
-//            Actions.runBlocking(ea.shootForLonger());
 //        }
 //        else {
 //

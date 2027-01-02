@@ -59,7 +59,7 @@ public class ExtraActions {
 
     public Action shoot() {
         return new RaceAction(
-                new SleepAction(3),
+                new SleepAction(2.5),
                 new Action() {
                     @Override
                     public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -156,7 +156,7 @@ public class ExtraActions {
         return new Action() {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-                flowerIntake.setFlowerIntake(0.1);
+                flowerIntake.setFlowerIntake(0.01);
                 return false;
             }
         };
